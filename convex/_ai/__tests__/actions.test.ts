@@ -299,6 +299,14 @@ describe("generateCoverLetter: language", () => {
     await handlerOf<Record<string, unknown>, unknown>(generateCoverLetter)({}, { cvData, jobDescription: "Nous recherchons un designer produit pour notre équipe à Paris, en CDI." });
     expect(String(mocks.chatJSONSchema.mock.calls[0][0])).toContain("ENGLISH OUTPUT ONLY");
   });
+
+  // A letter is prose a person reads: the fast model extracts and checks, it does not write (owner's rule, 2026-12-02)
+  it("writes the letter on the default model, never the fast one", async () => {
+    mocks.chatJSONSchema.mockReset().mockResolvedValue({ subject: "s", greeting: "g", body: "b", closing: "c" });
+    const cvData = { personal_info: { name: "Alex", email: "a@b.c" }, experience: [], education: [], skills: [], languages: [], detectedLanguage: "en" };
+    await handlerOf<Record<string, unknown>, unknown>(generateCoverLetter)({}, { cvData, jobDescription: "Nous recherchons un designer produit pour notre équipe à Paris, en CDI." });
+    expect(mocks.chatJSONSchema.mock.calls[0][2]).toBe("default");
+  });
 });
 
 describe("the editor's own state in a prompt", () => {

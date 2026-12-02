@@ -79,6 +79,8 @@ function errorStatus(e: any): number | undefined {
 
 /** Retryable = transient server/quota trouble, or a connection/timeout error (no status). */
 export function isRetryable(e: any): boolean {
+  // A declined request is declined again: a retry only bills the refusal twice
+  if (e?.data?.code === "AI_REFUSED") return false;
   const status = errorStatus(e);
   if (status === undefined) return true; // timeout / connection reset / DNS
   return [429, 500, 502, 503, 529].includes(status);
@@ -202,8 +204,8 @@ export async function withRetry<T>(
 // Messages API returns `{ content: [{ type: "text", text: "..." }, ...] }`.
 // Claude 5 thinks by default, so a response can begin with `thinking` blocks:
 // the answer is the first block of type "text", never the first block. With no
-// text block, return an empty string — safeParseJSON will then throw a clear
-// "empty response" error in the chatJSON path, and chatText will return "".
+// text block, return an empty string: both callers then throw AI_EMPTY_OUTPUT
+// (safeParseJSON in the chatJSON path, chatText itself for prose).
 function extractAnthropicText(response: Anthropic.Message): string {
   return response.content.find((b): b is Anthropic.TextBlock => b.type === "text")?.text ?? "";
 }

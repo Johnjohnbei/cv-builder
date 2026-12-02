@@ -81,6 +81,12 @@ describe("isRetryable", () => {
     expect(isRetryable(new Error("Connection error"))).toBe(true);
   });
 
+  it("does not retry a declined request, though it carries no status", () => {
+    expect(isRetryable(userError("refus", "AI_REFUSED"))).toBe(false);
+    // The other user-facing failures of a call stay retried: a second answer can differ
+    expect(isRetryable(userError("vide", "AI_EMPTY_OUTPUT"))).toBe(true);
+  });
+
   it("reads status embedded in message when no status field", () => {
     expect(isRetryable(new Error("got 429 status from provider"))).toBe(true);
     expect(isRetryable(new Error("got 404 status from provider"))).toBe(false);
@@ -240,6 +246,8 @@ describe("Claude 5 request and response shape", () => {
     await vi.advanceTimersByTimeAsync(30_000);
 
     expect(dataOf(await promise).code).toBe("AI_REFUSED");
+    // Billed once: the same prompt would be declined again
+    expect(sdk.finalMessage).toHaveBeenCalledTimes(1);
   });
 });
 
