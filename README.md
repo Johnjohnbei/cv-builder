@@ -7,7 +7,7 @@ Application web de création et d'optimisation de CV, propulsée par l'IA (Claud
 - **Frontend** : React 19 + Vite + Tailwind CSS v4
 - **Backend** : Convex (serverless, temps réel)
 - **Auth** : Clerk (Google OAuth + mode invité)
-- **IA** : Anthropic Claude, unique fournisseur (claude-sonnet-4-5, claude-haiku-4-5 pour les appels rapides)
+- **IA** : Anthropic Claude, unique fournisseur (`claude-sonnet-5-5` pour ce qu'une personne lit, `claude-haiku-5-5` pour lire, extraire et traduire ; source unique `convex/_ai/providers.ts`, remplaçable sans déploiement par `ANTHROPIC_MODEL_DEFAULT` et `ANTHROPIC_MODEL_FAST` côté Convex)
 - **PDF parsing** : pdfjs-dist (client-side, zero API)
 - **PDF export** : fonction serverless Puppeteer (`api/generate-pdf.ts`), impression navigateur en secours
 - **Deploy** : Vercel + Convex Cloud

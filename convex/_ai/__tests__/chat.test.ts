@@ -7,14 +7,16 @@ const sdk = vi.hoisted(() => ({
   /** The "streamEvent" listener chat.ts registers: called with (event, snapshot) */
   onStreamEvent: undefined as ((event: unknown, snapshot: unknown) => void) | undefined,
   streamOptions: undefined as { signal?: AbortSignal } | undefined,
+  streamBody: undefined as Record<string, unknown> | undefined,
 }));
 // The SDK's error classes stay real: chat.ts tells an abort from a failure by its class
 vi.mock("@anthropic-ai/sdk", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@anthropic-ai/sdk")>()),
   default: class {
     messages = {
-      stream: (_body: unknown, options?: { signal?: AbortSignal }) => {
+      stream: (body: Record<string, unknown>, options?: { signal?: AbortSignal }) => {
         sdk.streamOptions = options;
+        sdk.streamBody = body;
         const stream = {
           finalMessage: sdk.finalMessage,
           on(event: string, listener: (event: unknown, snapshot: unknown) => void) {
@@ -187,7 +189,7 @@ describe("token usage", () => {
   // model and its billed tokens, one parseable line in the Convex logs.
   it("logs the served model and its usage after a call", async () => {
     sdk.finalMessage.mockResolvedValueOnce({
-      model: "claude-sonnet-4-5-20250929",
+      model: "claude-sonnet-5-5",
       content: [{ type: "text", text: '{"a":1}' }],
       usage: { input_tokens: 1200, output_tokens: 340, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 },
     });
@@ -198,9 +200,46 @@ describe("token usage", () => {
     const lines = log.mock.calls.filter((c) => c[0] === "[ai] usage");
     expect(lines).toHaveLength(1);
     expect(JSON.parse(lines[0][1])).toEqual({
-      model: "claude-sonnet-4-5-20250929",
+      model: "claude-sonnet-5-5",
       usage: { input_tokens: 1200, output_tokens: 340, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 },
     });
+  });
+});
+
+describe("Claude 5 request and response shape", () => {
+  const usage = { input_tokens: 1, output_tokens: 1 };
+
+  // Claude 5 answers 400 to a non-default temperature: one left in the request breaks every call
+  it("sends no sampling parameter, and a low effort", async () => {
+    sdk.finalMessage.mockResolvedValueOnce({ model: "m", content: [{ type: "text", text: "{}" }], usage });
+    vi.spyOn(console, "log").mockImplementation(() => {});
+
+    await chatJSONThen("prompt", (raw) => raw);
+
+    expect(sdk.streamBody).toMatchObject({ model: "claude-sonnet-5-5", output_config: { effort: "low" } });
+    expect(sdk.streamBody).not.toHaveProperty("temperature");
+  });
+
+  it("reads the answer behind a thinking block", async () => {
+    sdk.finalMessage.mockResolvedValueOnce({
+      model: "m", usage,
+      content: [{ type: "thinking", thinking: "", signature: "s" }, { type: "text", text: '{"a":1}' }],
+    });
+    vi.spyOn(console, "log").mockImplementation(() => {});
+
+    await expect(chatJSONThen("prompt", (raw) => raw)).resolves.toEqual({ a: 1 });
+  });
+
+  it("says a request was declined instead of answering that the response is empty", async () => {
+    sdk.finalMessage.mockResolvedValue({ model: "m", stop_reason: "refusal", content: [], usage });
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.useFakeTimers();
+
+    const promise = chatJSONThen("prompt", (raw) => raw).catch((e: unknown) => e);
+    await vi.advanceTimersByTimeAsync(30_000);
+
+    expect(dataOf(await promise).code).toBe("AI_REFUSED");
   });
 });
 
@@ -310,7 +349,7 @@ describe("call deadline", () => {
 
 describe("token usage of an interrupted stream", () => {
   const PARTIAL = {
-    model: "claude-sonnet-4-5-20250929",
+    model: "claude-sonnet-5-5",
     content: [{ type: "text", text: '{"experience": [' }],
     usage: { input_tokens: 1200, output_tokens: 1 },
   };
@@ -322,7 +361,7 @@ describe("token usage of an interrupted stream", () => {
     vi.useFakeTimers();
     sdk.finalMessage
       .mockImplementationOnce(interruptedAfter(PARTIAL, new Error("stream interrupted")))
-      .mockResolvedValueOnce({ model: "claude-sonnet-4-5-20250929", content: [{ type: "text", text: '{"a":1}' }], usage: { input_tokens: 1200, output_tokens: 300 } });
+      .mockResolvedValueOnce({ model: "claude-sonnet-5-5", content: [{ type: "text", text: '{"a":1}' }], usage: { input_tokens: 1200, output_tokens: 300 } });
     const log = vi.spyOn(console, "log").mockImplementation(() => {});
 
     const promise = chatJSONThen("prompt", (raw) => raw);
@@ -331,8 +370,8 @@ describe("token usage of an interrupted stream", () => {
 
     const lines = log.mock.calls.filter((c) => c[0] === "[ai] usage").map((c) => JSON.parse(c[1]));
     expect(lines).toEqual([
-      { model: "claude-sonnet-4-5-20250929", usage: { input_tokens: 1200, output_tokens: 1 }, output_chars: 16, partial: true },
-      { model: "claude-sonnet-4-5-20250929", usage: { input_tokens: 1200, output_tokens: 300 } },
+      { model: "claude-sonnet-5-5", usage: { input_tokens: 1200, output_tokens: 1 }, output_chars: 16, partial: true },
+      { model: "claude-sonnet-5-5", usage: { input_tokens: 1200, output_tokens: 300 } },
     ]);
   });
 

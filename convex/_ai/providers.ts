@@ -29,7 +29,23 @@ export interface AIProvider {
   fastModel: string;
 }
 
-export const AI_MODELS = { default: 'claude-sonnet-4-5', fast: 'claude-haiku-4-5-20251001' } as const;
+/**
+ * The only place a Claude model id is written. Each role reads a Convex env var
+ * first (`npx convex env set ANTHROPIC_MODEL_DEFAULT <id>`), so a model Anthropic
+ * retires is a setting to change, not a deploy: `claude-sonnet-4-5` was retired
+ * on 2026-11-30 while hard-coded here.
+ *
+ * `default` writes what a person reads (the tailored CV, the cover letter).
+ * `fast` reads, extracts, translates and patches (an offer, its requirements, a
+ * 1:1 translation, a repair edit): never a text written from scratch.
+ */
+export const AI_MODELS = { default: 'claude-sonnet-5-5', fast: 'claude-haiku-5-5' } as const;
+
+/** The model a role runs on: its env var when set, else the id above. */
+export function modelFor(speed: keyof typeof AI_MODELS): string {
+  const configured = speed === 'fast' ? process.env.ANTHROPIC_MODEL_FAST : process.env.ANTHROPIC_MODEL_DEFAULT;
+  return configured?.trim() || AI_MODELS[speed];
+}
 
 export function getProviders(): AIProvider[] {
   const anthropicKey = process.env.ANTHROPIC_API_KEY;
@@ -41,8 +57,8 @@ export function getProviders(): AIProvider[] {
 
   return [{
     apiKey: anthropicKey,
-    defaultModel: AI_MODELS.default,
-    fastModel: AI_MODELS.fast,
+    defaultModel: modelFor('default'),
+    fastModel: modelFor('fast'),
   }];
 }
 

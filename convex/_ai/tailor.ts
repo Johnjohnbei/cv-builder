@@ -21,7 +21,7 @@ import { buildJobRequirementsPrompt } from "./prompts/jobDescription";
 import { GenerationSchema, JobRequirementsSchema, RepairSchema, type RepairEdit } from "./schemas";
 import { guard, provenIds, type GuardContext } from "./truthGuard";
 import { ATS_POLICY } from '../../src/features/editor/lib/ats-rules';
-import { AI_MODELS } from './providers';
+import { modelFor } from './providers';
 
 // ─── Tailoring a CV to an offer (plan § 4) ──────────────────────────
 // The offer's requirements, one generation, a truth guard in code
@@ -373,7 +373,7 @@ export async function tailorPipeline(input: TailorInput, startedAt: number = Dat
     generation: {
       id: crypto.randomUUID(), createdAt: new Date().toISOString(),
       rulesVersion: ATS_POLICY.version, extractionVersion: ATS_POLICY.extractionVersion, promptVersion: ATS_POLICY.promptVersion,
-      model: AI_MODELS.default, durationMs: Date.now() - startedAt,
+      model: modelFor('default'), durationMs: Date.now() - startedAt,
       offer: jobDescription.replace(/\s+/g, ' ').trim(), requirements,
       ...(company && { company }),
       sourceRequirementIds: [...byCV],

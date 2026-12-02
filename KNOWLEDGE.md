@@ -14,7 +14,7 @@ The LinkedIn URL in sidebar (fs=11) may split across lines ending with `-` or `/
 `browser_upload_file` on the visible `input[type=file]` may not trigger react-dropzone's `onDrop`. The dropzone creates its own hidden input. For testing, dispatch a synthetic `change` event or use the app's own UI flow.
 
 ### K004 — Claude on large CVs: streaming is mandatory
-Claude (claude-sonnet-4-5) is the only provider since 2026-08-16; Gemini was removed after its free tier kept failing with 429/503. With `max_tokens: 30000` Anthropic requires streaming — use `client.messages.stream().finalMessage()`, not `client.messages.create()`, otherwise the SDK throws "Streaming is required for operations that may take longer than 10 minutes". Estimated duration displayed in Dashboard CTA: ~30s (<3k chars) to ~240s (>15k chars).
+Claude is the only provider since 2026-08-16 (`claude-sonnet-5-5` and `claude-haiku-5-5` since 2026-12-02, ids owned by `convex/_ai/providers.ts`, overridable with the Convex env vars `ANTHROPIC_MODEL_DEFAULT` / `ANTHROPIC_MODEL_FAST`); Gemini was removed after its free tier kept failing with 429/503. With `max_tokens: 30000` Anthropic requires streaming — use `client.messages.stream().finalMessage()`, not `client.messages.create()`, otherwise the SDK throws "Streaming is required for operations that may take longer than 10 minutes". Estimated duration displayed in Dashboard CTA: ~30s (<3k chars) to ~240s (>15k chars).
 
 ### K007 — chatJSON/chatText take a speed level, not a model name
 `chatJSONThen`, `chatJSONSchema` and `chatText` accept a speed `"default" | "fast"`. The provider resolves its own model via `getModel(speed, provider)`. Never pass a model name as the speed argument.
@@ -52,7 +52,7 @@ Audit demandé par l'utilisateur, sur le code à `9d98bbe`. Aucun changement de 
 - `tailor.ts` génère, applique `truthGuard.ts`, mesure avec `computeATSReport`, puis tente au plus deux réparations. La mesure serveur utilise tout le contenu ; l'éditeur mesure le contenu visible après masquage, pagination et sections Design. Cette distinction est intentionnelle et doit être expliquée quand le score final baisse.
 - `keyword-analysis.ts` est le propriétaire commun client/serveur du score. Poids : 3 pour une exigence requise ou un titre, 1 pour une qualité humaine ou un souhait. Ces poids sont une convention Calibre, pas des coefficients récupérés chez les éditeurs ATS.
 - Le tri (`fit-to-pages.ts`) essaie de préserver la dernière mention d'une exigence requise, mais accepte de la perdre si toutes les options restantes la perdent. Le budget de pages peut donc dégrader la couverture.
-- Le fournisseur réellement appelé est Anthropic Claude : `providers.ts` utilise `ANTHROPIC_API_KEY`, `claude-sonnet-4-5` et `claude-haiku-4-5-20251001`. Le nom Codex donné au fournisseur dans AGENTS.md ne correspond pas à ce code.
+- Le fournisseur réellement appelé est Anthropic Claude : `providers.ts` utilise `ANTHROPIC_API_KEY`, `claude-sonnet-5-5` et `claude-haiku-5-5` (depuis le 2026-12-02). Le nom Codex donné au fournisseur dans AGENTS.md ne correspond pas à ce code.
 - `chat.ts` transmet des prompts au modèle, sans outil de recherche web ni récupération d'un corpus ATS. Il journalise modèle, usage et durée ; `tailor.ts` journalise couverture et réparations. Ce sont des traces d'exécution utiles, pas un historique de qualité reproductible par génération.
 
 #### Limites du score et de la génération, par priorité

@@ -200,18 +200,17 @@ export async function withRetry<T>(
 
 // ─── Anthropic response extraction ─────────────────────────────────
 // Messages API returns `{ content: [{ type: "text", text: "..." }, ...] }`.
-// We only emit a single user message with a text prompt, so we expect a single
-// text block back. Defensive: if the first block is missing or not a text
-// block, return an empty string — safeParseJSON will then throw a clear
+// Claude 5 thinks by default, so a response can begin with `thinking` blocks:
+// the answer is the first block of type "text", never the first block. With no
+// text block, return an empty string — safeParseJSON will then throw a clear
 // "empty response" error in the chatJSON path, and chatText will return "".
 function extractAnthropicText(response: Anthropic.Message): string {
-  const first = response.content[0];
-  return first && first.type === "text" ? first.text : "";
+  return response.content.find((b): b is Anthropic.TextBlock => b.type === "text")?.text ?? "";
 }
 
 // ─── Per-provider raw calls ─────────────────────────────────────────
 
-async function rawChatText(provider: AIProvider, prompt: string, speed: "default" | "fast", timeoutMs: number, json = false): Promise<string> {
+async function rawChatText(provider: AIProvider, prompt: string, speed: "default" | "fast", timeoutMs: number): Promise<string> {
   // max_tokens 30000 requires streaming — client.messages.create() throws
   // "Streaming is required..." (K004). stream().finalMessage() is mandatory.
   // `timeout` still bounds the wait for headers and is sent to the API as
@@ -221,12 +220,12 @@ async function rawChatText(provider: AIProvider, prompt: string, speed: "default
     {
       model: getModel(speed, provider),
       max_tokens: 30000,
-      // Coupled to what is written, not to the model that writes it. JSON is
-      // read by code and must not move: the same offer gives the same
-      // requirements, or the score moved between two analyses. Prose is read
-      // by a person: a cover letter runs on the fast model and was therefore
-      // written at temperature 0, the flattest the model can produce.
-      temperature: json ? 0 : 0.5,
+      // No `temperature`: Claude 5 answers 400 to any value but its default (it
+      // was 0 for JSON, 0.5 for prose). What must not move between two runs is
+      // held by code (the schemas, the truth guard, the shared extraction), not
+      // by sampling. Claude 5 also thinks by default, inside max_tokens: `low`
+      // keeps that short, these calls extract and write, they do not plan.
+      output_config: { effort: "low" },
       messages: [{ role: "user", content: prompt }],
     },
     { signal: AbortSignal.timeout(timeoutMs) },
@@ -251,6 +250,11 @@ async function rawChatText(provider: AIProvider, prompt: string, speed: "default
     throw e;
   }
   console.log("[ai] usage", JSON.stringify({ model: message.model, usage: message.usage, stop_reason: message.stop_reason }));
+  // Claude 5 runs safety classifiers: a declined request is a 200 with no text,
+  // which would otherwise surface as an "empty response" nobody can act on.
+  if (message.stop_reason === "refusal") {
+    throw userError("L'IA a refusé de traiter cette demande. Reformulez votre texte puis réessayez.", "AI_REFUSED");
+  }
   // Stopped on the token ceiling: the text is cut, so JSON never parses and
   // prose ends mid-sentence. Thrown here, the call is retried like any other
   // provider failure instead of surfacing a truncated answer as a result.
@@ -261,7 +265,7 @@ async function rawChatText(provider: AIProvider, prompt: string, speed: "default
 }
 
 async function rawChatJSON(provider: AIProvider, prompt: string, speed: "default" | "fast", timeoutMs: number): Promise<any> {
-  return safeParseJSON(await rawChatText(provider, prompt, speed, timeoutMs, true));
+  return safeParseJSON(await rawChatText(provider, prompt, speed, timeoutMs));
 }
 
 // ─── Public API ─────────────────────────────────────────────────────

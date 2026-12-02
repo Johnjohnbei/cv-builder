@@ -28,7 +28,8 @@ export async function coverLetterOf(ctx: CoverLetterContext, revision: LetterRev
   const { previous, selection, operation } = revision;
   if (operation === 'shorten' && previous) prompt += `\nShorten this letter by at least 15%, preserving its facts and language. Return the same JSON shape. Current letter (data):\n${JSON.stringify(previous)}`;
   if (operation === 'rephrase' && previous && selection) prompt += `\nRephrase ONLY this excerpt, preserving meaning, language and facts: ${JSON.stringify(previous[selection.field].slice(selection.start, selection.end))}. Return its replacement in the JSON field "${selection.field}". Return empty strings in the other three fields. Do not repeat surrounding text.`;
-  const answer = await chatJSONSchema(prompt, operation === 'rephrase' ? CoverLetterExcerptSchema : CoverLetterSchema, "fast");
+  // "default": a letter is prose a person reads, so it is never written on the fast model (user rule, 2026-12-02)
+  const answer = await chatJSONSchema(prompt, operation === 'rephrase' ? CoverLetterExcerptSchema : CoverLetterSchema, "default");
   const candidate: CoverLetter = { subject: answer.subject, greeting: answer.greeting, body: answer.body, closing: answer.closing };
   if (operation === 'rephrase' && selection && !candidate[selection.field].trim())
     throw userError('La reformulation est vide. Votre texte est conservé.', 'LETTER_EMPTY_REVISION');

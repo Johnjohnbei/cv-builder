@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
-import { getProviders, getModel, type AIProvider } from "../providers";
+import { getProviders, getModel, modelFor, type AIProvider } from "../providers";
 
 // ─── Env var isolation ─────────────────────────────────────────────
 // `getProviders()` reads `process.env` at call time, so tests must snapshot
@@ -43,8 +43,8 @@ describe("getProviders() — env-var → provider list mapping", () => {
     process.env.ANTHROPIC_API_KEY = "sk-ant-test-key";
     const providers = getProviders();
     expect(providers).toHaveLength(1);
-    expect(providers[0].defaultModel).toBe("claude-sonnet-4-5");
-    expect(providers[0].fastModel).toBe("claude-haiku-4-5-20251001");
+    expect(providers[0].defaultModel).toBe("claude-sonnet-5-5");
+    expect(providers[0].fastModel).toBe("claude-haiku-5-5");
     expect(providers[0].apiKey).toBe("sk-ant-test-key");
   });
 
@@ -56,7 +56,7 @@ describe("getProviders() — env-var → provider list mapping", () => {
     process.env.ANTHROPIC_API_KEY = "a-key";
     const providers = getProviders();
     expect(providers).toHaveLength(1);
-    expect(providers[0].defaultModel).toBe("claude-sonnet-4-5");
+    expect(providers[0].defaultModel).toBe("claude-sonnet-5-5");
   });
 
   it("GEMINI_API_KEY alone → throws, Gemini is not a provider anymore", () => {
@@ -80,18 +80,42 @@ describe("getProviders() — env-var → provider list mapping", () => {
   });
 });
 
+// claude-sonnet-4-5 was retired on 2026-11-30 while hard-coded: a model is now
+// one `npx convex env set` away from a change, with the code's id as the fallback.
+describe("modelFor(): a retired model is a setting, not a deploy", () => {
+  afterEach(() => {
+    delete process.env.ANTHROPIC_MODEL_DEFAULT;
+    delete process.env.ANTHROPIC_MODEL_FAST;
+  });
+
+  it("reads each role's env var, trimmed, before the id written in the code", () => {
+    process.env.ANTHROPIC_API_KEY = "a-key";
+    process.env.ANTHROPIC_MODEL_DEFAULT = " claude-opus-5-5\n";
+    process.env.ANTHROPIC_MODEL_FAST = "claude-sonnet-5-5";
+    expect(modelFor("default")).toBe("claude-opus-5-5");
+    expect(getProviders()[0]).toMatchObject({ defaultModel: "claude-opus-5-5", fastModel: "claude-sonnet-5-5" });
+    delete process.env.ANTHROPIC_API_KEY;
+  });
+
+  it("falls back to the code's id on an empty value", () => {
+    process.env.ANTHROPIC_MODEL_DEFAULT = "  ";
+    expect(modelFor("default")).toBe("claude-sonnet-5-5");
+    expect(modelFor("fast")).toBe("claude-haiku-5-5");
+  });
+});
+
 describe("getModel()", () => {
   const provider: AIProvider = {
     apiKey: "test",
-    defaultModel: "claude-sonnet-4-5",
-    fastModel: "claude-haiku-4-5-20251001",
+    defaultModel: "claude-sonnet-5-5",
+    fastModel: "claude-haiku-5-5",
   };
 
   it("returns defaultModel when speed='default'", () => {
-    expect(getModel("default", provider)).toBe("claude-sonnet-4-5");
+    expect(getModel("default", provider)).toBe("claude-sonnet-5-5");
   });
 
   it("returns fastModel when speed='fast'", () => {
-    expect(getModel("fast", provider)).toBe("claude-haiku-4-5-20251001");
+    expect(getModel("fast", provider)).toBe("claude-haiku-5-5");
   });
 });
