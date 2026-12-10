@@ -47,7 +47,7 @@
     "tailwindcss": "^4.2.2",
     "tsx": "^4.21.0",
     "typescript": "~5.8.2",
-    "vigie": "github:Johnjohnbei/vigie#9601d09b88633fa3504044de3edffe6fcf911e73",
+    "vigie": "github:Johnjohnbei/vigie#75b3900273aa381e4ad60abce5fc72b58c4f2072",
     "vite": "^6.4.6",
     "vitest": "^4.1.12"
   }
