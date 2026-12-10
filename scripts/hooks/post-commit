@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+# Code graph: a commit that touches code restarts the rebuild in the background, without waiting or committing (the
+# local graph stays fresh between pushes). pre-push commits the graph. See vigie graphe.
+npx --no-install vigie graphe --apres-commit
