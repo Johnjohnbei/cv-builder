@@ -1,81 +1,81 @@
-# Graph Report - cv-builder  (2026-11-24)
+# Graph Report - cv-builder  (2026-12-10)
 
 ## Corpus Check
-- 378 files · ~308,682 words
+- 380 files · ~310,541 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 4 file(s) not represented in the graph (top: (none) 2, .example 1, .css 1)
+- Unclassified: 4 file(s) not represented in the graph (top: (none) 3, .example 1)
 
 ## Summary
-- 2815 nodes · 6089 edges · 174 communities (157 shown, 17 thin omitted)
-- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 346 edges (avg confidence: 0.94)
+- 2910 nodes · 6269 edges · 200 communities (181 shown, 19 thin omitted)
+- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 355 edges (avg confidence: 0.94)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `64cf25a8`
+- Built from commit: `7ee7f331`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- Experience
-- convex
+- ExperienceCard.tsx
+- userError
 - chat.ts
 - job-requirements-cache.ts
 - CLAUDE.md
 - Phase 11: PDF Export Engine - Research
 - Phase 4: ATS Scoring Engine - Research
-- tailor.ts
+- tailor.test.ts
 - publicUrl.ts
-- types/index.ts
-- cn
+- getCVLanguage
+- DashboardPage.tsx
 - ai.ts
 - truthGuard.ts
 - Phase 2: Language Detection - Research
 - Phase 3: Section Standards - Research
 - Phase 1: Refactoring Foundation - Research
 - EditorSidebar.tsx
-- keyword-analysis.ts
-- DashboardPage.tsx
+- experience-years.ts
+- EditorPage.tsx
 - types.ts
 - pdf-validation.ts
-- display-modes.ts
+- Experience
 - Architecture Patterns
-- Pattern Overview
+- hermetic.ts
 - Phase 7: Skills Categorization - Research
-- react
+- lucide-react
 - dismissed-requirements.ts
 - template-e.tsx
-- Button.tsx
+- ui/index.ts
 - normalizers.ts
 - KNOWLEDGE — Calibre CV Builder
 - PaginatedCV.tsx
 - fit-to-pages.ts
 - schemas.ts
-- EditorPage.tsx
+- anonymize.ts
 - dependencies
 - package.json
 - export-docx.ts
 - linkedin-parser.ts
 - fragments.ts
-- storage.ts
+- DashboardPage
 - allocate-pages.ts
 - ats-rules.ts
 - Implementation Decisions
 - Critical Pitfalls
 - Calibre : CV Builder avec IA
 - generate-pdf.ts
-- Implementation Decisions
-- categorizeSkills
+- Canonical References
+- getSkillCategoryTitle
 - v1 Requirements
 - useCoverLetter.ts
 - linkedin-experience.ts
-- jobDescription.ts
-- CVData
+- dataModel.d.ts
+- JobRequirement
 - Implementation Decisions
 - Phase Details
 - export-letter.ts
 - compilerOptions
-- pdf-text-extract.ts
-- scoring.ts
+- Architecture
+- tailor.ts
 - Implementation Decisions
 - Implementation Decisions
 - template-layouts.ts
@@ -83,11 +83,11 @@
 - Implementation Decisions
 - Recommended Additions for ATS Milestone
 - file-naming-scan.mjs
-- useCVLoader.ts
+- types/index.ts
 - Plan 11-06 — SUMMARY — CRITICAL FIX LANDED
 - Phase 8: ATS Panel UI - Context
 - Phase 9: AI Content Optimization - Context
-- useCVPersistence.ts
+- CVData
 - Quick Task 260411-mij — Auto-extract company name from JD
 - Quick Task 260418-hce: Career-Ops Integration — Keyword Injection Hierarchy + ATS Enrichment Summary
 - Project State
@@ -97,7 +97,7 @@
 - Phase 01 Plan 02: ATS Rules Config + Scoring Fixes Summary
 - Phase 04 Plan 02: NLP Keyword Extraction and Relevance Scoring Summary
 - Phase 7: Skills Categorization - Context
-- Feature Landscape: ATS-Optimized CV Builder
+- keyword-analysis.ts
 - anti-vibe-scan.mjs
 - compilerOptions
 - scripts
@@ -122,7 +122,7 @@
 - Phase 11 — AI Layer Refactor — Verification
 - Phase 14 — Editor DS Atoms Migration — Verification
 - Plan — Auto-extract company name from JD (Phase A logo roadmap)
-- CoverLetterWorkspace.tsx
+- portfolio-variants.ts
 - getBrowser
 - prompts/coverLetter.ts
 - Coding Conventions
@@ -136,7 +136,7 @@
 - Phase 11 Plan 01: Serverless PDF Generation Endpoint Summary
 - Phase 11 Plan 02: Client-Side PDF Export Flow Summary
 - Implementation Decisions
-- text.test.ts
+- chatText
 - Phase 01 Plan 01: Extract Formatting Utilities Summary
 - Phase 03 Plan 01: Section Standards Summary
 - Phase 05 Plan 01: Keyword Analysis Computation Summary
@@ -147,7 +147,7 @@
 - Plan 12-02 — SUMMARY
 - Plan 12-03 — SUMMARY
 - Phase 13 — Editor Hooks Extraction — Verification
-- Where New Logic Lives
+- DesignSettings
 - distribute.ts
 - Technology Stack
 - Codebase Structure
@@ -173,9 +173,34 @@
 - Canonical References
 - Canonical References
 - Plan 13-03 — SUMMARY
-- graphify-sync.sh
+- cv-versions.ts
 - 11-11-PLAN.md
 - vite-env.d.ts
+- useCoverLetter
+- usePaginationFit.ts
+- language-detection.ts
+- numbers.ts
+- PersonalInfoSection.tsx
+- htmlText.ts
+- Quick 260411-rcg: Claude Fallback via Native @anthropic-ai/sdk — Summary
+- ats.ts
+- useLanguageSwitch
+- Phase 9 Plan 03: EditorPage AI Content Optimization Integration Summary
+- LanguagesSection.tsx
+- atsWatch.ts
+- Input.tsx
+- in-place-edit.ts
+- useDashboardImports
+- pdf-text-extract.ts
+- Implementation Decisions
+- Architecture Patterns
+- Architecture Patterns
+- completeSkillCoverage
+- Common Pitfalls
+- Phase 7 Plan 1: Skills Categorization Summary
+- Code Examples
+- Validation Architecture
+- @anthropic-ai/sdk
 
 ## God Nodes (most connected - your core abstractions)
 1. `CVData` - 90 edges
@@ -183,15 +208,13 @@
 3. `vitest` - 55 edges
 4. `react` - 52 edges
 5. `DesignSettings` - 42 edges
-6. `EditorPage()` - 40 edges
-7. `lucide-react` - 37 edges
-8. `Button` - 37 edges
-9. `JobRequirement` - 36 edges
-10. `userError()` - 35 edges
+6. `EditorPage()` - 41 edges
+7. `DashboardPage()` - 39 edges
+8. `lucide-react` - 37 edges
+9. `getCVLanguage()` - 37 edges
+10. `Button` - 37 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `K005 — AI actions: a signed-in account OR a valid access code (2026-09-15)` --references--> `verifyAccessCode()`  [INFERRED]
-  KNOWLEDGE.md → convex/_ai/auth.ts
 - `Tech Debt` --references--> `verifyAccessCode()`  [INFERRED]
   .planning/codebase/CONCERNS.md → convex/_ai/auth.ts
 - `Authentication & Identity` --references--> `verifyAccessCode()`  [INFERRED]
@@ -200,31 +223,33 @@
   .planning/codebase/INTEGRATIONS.md → convex/_ai/auth.ts
 - `Known stubs / threat flags` --references--> `verifyAccessCode()`  [INFERRED]
   .planning/quick/260411-mij-auto-extract-company-name-from-jd-and-pr/260411-mij-SUMMARY.md → convex/_ai/auth.ts
+- `STRIDE Threat Register` --references--> `safeParseJSON()`  [INFERRED]
+  .planning/phases/11-ai-layer-refactor-couche-par-couche-schemas-zod-normalizers-/11-01-PLAN.md → convex/_ai/chat.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (174 total, 17 thin omitted)
+## Communities (200 total, 19 thin omitted)
 
-### Community 0 - "Experience"
-Cohesion: 0.07
-Nodes (50): ATSPanel Updates (200 lines total), BulletDiffView Component (32 lines), Commits, Deviations from Plan, EditorPage Integration (1810 lines total, +82 lines added), Known Stubs, Phase 9 Plan 03: EditorPage AI Content Optimization Integration Summary, Self-Check: PASSED (+42 more)
+### Community 0 - "ExperienceCard.tsx"
+Cohesion: 0.13
+Nodes (19): ExperienceBullets(), Props, BAND_PALETTE, ExperienceCard(), Props, Props, Props, Version (+11 more)
 
-### Community 1 - "convex"
+### Community 1 - "userError"
 Cohesion: 0.07
-Nodes (44): consumeInternal, findCode(), generate, list, listRequests, randomCode(), rejectionReason(), requestAccess (+36 more)
+Nodes (48): consumeInternal, findCode(), generate, list, listRequests, randomCode(), rejectionReason(), requestAccess (+40 more)
 
 ### Community 2 - "chat.ts"
-Cohesion: 0.08
-Nodes (45): ACTION_DEADLINE_MS, AI_CALL_WORST_CASE_MS, chatJSONSchema(), chatJSONThen(), chatText(), errorStatus(), extractAnthropicText(), isRetryable() (+37 more)
+Cohesion: 0.14
+Nodes (16): ACTION_DEADLINE_MS, AI_CALL_WORST_CASE_MS, chatJSONSchema(), errorStatus(), extractAnthropicText(), isRetryable(), MIN_ATTEMPT_MS, retryDelayMs() (+8 more)
 
 ### Community 3 - "job-requirements-cache.ts"
-Cohesion: 0.10
-Nodes (42): Limites du score et de la génération, par priorité, useOfferTailoring(), ATSPanel(), ATSPanelProps, CHECK_LABELS, SECTION_LABELS, JobRequirementsState, useJobRequirements() (+34 more)
+Cohesion: 0.16
+Nodes (23): useJobRequirements(), answeredInTab, ExtractRequirements, generationOf(), inflight, inflightKey(), isRequirement(), mostRecentOffers() (+15 more)
 
 ### Community 4 - "CLAUDE.md"
-Cohesion: 0.06
-Nodes (44): Architecture, Code Style, Comments, Component Patterns, Configuration, Constraints, Conventions, Data Flow (+36 more)
+Cohesion: 0.08
+Nodes (24): Architecture, Code Style, Comments, Component Patterns, Configuration, Conventions, Data Flow, Entry Points (+16 more)
 
 ### Community 5 - "Phase 11: PDF Export Engine - Research"
 Cohesion: 0.04
@@ -234,149 +259,149 @@ Nodes (47): Alternatives Considered, Anti-Patterns to Avoid, Applicable ASVS Cat
 Cohesion: 0.04
 Nodes (45): Alternatives Considered, Anti-Patterns to Avoid, Architecture Patterns, Bullet Length Check, Claude's Discretion, Code Examples, Common Pitfalls, Contact Info Detection (+37 more)
 
-### Community 7 - "tailor.ts"
-Cohesion: 0.08
-Nodes (34): offerLanguageOf(), resolveAdaptLanguage(), companyNamed(), AI_MODELS, analysisFor(), applyRepair(), EXTRACTION_DEADLINE_MS, extractRequirements() (+26 more)
+### Community 7 - "tailor.test.ts"
+Cohesion: 0.11
+Nodes (12): MAX_REPAIRS, PIPELINE_DEADLINE_MS, REPAIR_CUTOFF_MS, FIGMA, KUBERNETES, mocks, MOCKUPS, RESEARCH (+4 more)
 
 ### Community 8 - "publicUrl.ts"
-Cohesion: 0.08
-Nodes (28): checkSources, CONTENT, decodeEntities(), htmlToText(), isRawText(), MAX_PAGE_TEXT_CHARS, NAMED_ENTITIES, PAGE_CHROME (+20 more)
+Cohesion: 0.17
+Nodes (8): decoderFor(), fetchOfferText(), fetchPublicPage(), NON_PUBLIC_V4, NON_PUBLIC_V6, readTextUpTo(), Resolve, URL_ACTION_BUDGET_MS
 
-### Community 9 - "types/index.ts"
-Cohesion: 0.10
-Nodes (35): Accomplishments, Task 1: Language detection utility with TDD (2040e74), Task 2: Import wiring and LanguageSelector UI (34ffb46), Summary, Notify, useLanguageSwitch(), UseLanguageSwitchResult, attachBilingualCache() (+27 more)
+### Community 9 - "getCVLanguage"
+Cohesion: 0.23
+Nodes (12): Accomplishments, Task 1: Language detection utility with TDD (2040e74), Task 2: Import wiring and LanguageSelector UI (34ffb46), Summary, attachBilingualCache(), paired(), EN_SNAPSHOT, FR_CV (+4 more)
 
-### Community 10 - "cn"
-Cohesion: 0.11
-Nodes (27): lucide-react, react-dropzone, CvImportPanel(), extracted(), Props, DashboardView, Props, JobOfferPanel() (+19 more)
+### Community 10 - "DashboardPage.tsx"
+Cohesion: 0.09
+Nodes (36): CvImportPanel(), extracted(), DashboardMobileNav(), Props, DashboardSidebar(), DashboardView, Props, JobOfferPanel() (+28 more)
 
 ### Community 11 - "ai.ts"
-Cohesion: 0.12
-Nodes (33): verifyAccessCode(), extractCompanyMeta, extractCVDataFromPDF, extractJobDescriptionFromPDF, extractJobDescriptionFromURL, extractJobRequirements, generateCoverLetter, assertBoundedPrompt() (+25 more)
+Cohesion: 0.09
+Nodes (29): verifyAccessCode(), extractCompanyMeta, extractCVDataFromPDF, extractJobDescriptionFromPDF, extractJobDescriptionFromURL, extractJobRequirements, buildExtractPrompt(), buildJobDescriptionFromPDFPrompt() (+21 more)
 
 ### Community 12 - "truthGuard.ts"
-Cohesion: 0.10
-Nodes (37): CoverLetter, coverLetterOf(), LetterRevision, validateLetter(), APPROXIMATE, COMPOUND_VALUES, FIGURE, hasUnbackedNumber() (+29 more)
+Cohesion: 0.11
+Nodes (34): Cross-Cutting Concerns, CoverLetter, coverLetterOf(), LetterRevision, validateLetter(), hasUnbackedNumber(), numbersOf(), DEGREE_WORDS (+26 more)
 
 ### Community 13 - "Phase 2: Language Detection - Research"
-Cohesion: 0.05
-Nodes (40): Alternatives Considered, Anti-Patterns to Avoid, Architecture Patterns, Claude's Discretion, Code Examples, Common Pitfalls, Core, Deferred Ideas (OUT OF SCOPE) (+32 more)
+Cohesion: 0.12
+Nodes (16): Alternatives Considered, Claude's Discretion, Core, Deferred Ideas (OUT OF SCOPE), Don't Hand-Roll, Locked Decisions, Metadata, Phase 2: Language Detection - Research (+8 more)
 
 ### Community 14 - "Phase 3: Section Standards - Research"
 Cohesion: 0.05
-Nodes (39): Additional Hardcoded French Strings (OUT OF SCOPE), Architecture Patterns, Claude's Discretion, Code Examples, Common Pitfalls, Data Flow, Deferred Ideas (OUT OF SCOPE), Don't Hand-Roll (+31 more)
+Nodes (41): Additional Hardcoded French Strings (OUT OF SCOPE), Architecture Patterns, Claude's Discretion, Code Examples, Common Pitfalls, Data Flow, Deferred Ideas (OUT OF SCOPE), Don't Hand-Roll (+33 more)
 
 ### Community 15 - "Phase 1: Refactoring Foundation - Research"
 Cohesion: 0.05
 Nodes (38): Architecture Patterns, atsRules.ts Template, Claude's Discretion, cn() Merge Plan, Code Examples, Common Pitfalls, Core (already installed), Current Test State (+30 more)
 
 ### Community 16 - "EditorSidebar.tsx"
-Cohesion: 0.10
-Nodes (30): EditorSidebar(), EditorTab, TABS, COLOR_PRESETS, COLOR_THEMES, DesignTab, FONT_OPTIONS, FontFamily (+22 more)
+Cohesion: 0.29
+Nodes (12): ATSPanel(), EditorSidebar(), EditorTab, TABS, DesignTab, EducationSection, ExperienceSection, LanguagesSection (+4 more)
 
-### Community 17 - "keyword-analysis.ts"
-Cohesion: 0.12
-Nodes (32): Cross-Cutting Concerns, experienceYearsHeadline(), experienceYearsIn(), experienceYearsLabel(), experienceYearsText(), hasHomogeneousDates(), hasReadableDates(), monthIndex() (+24 more)
+### Community 17 - "experience-years.ts"
+Cohesion: 0.20
+Nodes (14): experienceYearsHeadline(), experienceYearsIn(), experienceYearsLabel(), experienceYearsText(), hasHomogeneousDates(), hasReadableDates(), monthIndex(), statedExperienceYears() (+6 more)
 
-### Community 18 - "DashboardPage.tsx"
-Cohesion: 0.14
-Nodes (25): api, components, AccessCodeDialog(), Props, AdminCodesDialog(), Props, DashboardMobileNav(), DashboardSidebar() (+17 more)
+### Community 18 - "EditorPage.tsx"
+Cohesion: 0.11
+Nodes (24): api, components, convex, react, AccessCodeDialog(), sendRequest(), Props, AdminCodesDialog() (+16 more)
 
 ### Community 19 - "types.ts"
-Cohesion: 0.12
-Nodes (25): Props, usePaginationFit(), pageFreeMm(), blocksStable(), carryOver(), LiveMeasurements, readLiveDOM(), reconcileBlocks() (+17 more)
+Cohesion: 0.17
+Nodes (13): SplitResult, A4_HEIGHT_MM, BlockRenderer, BlockRendererProps, BlockType, HeaderData, MEASUREMENT_SAFETY_PX, MIN_KEEP_SUB_BLOCKS (+5 more)
 
 ### Community 20 - "pdf-validation.ts"
-Cohesion: 0.17
-Nodes (22): STRIDE Threat Register, Trust Boundaries, Task 2: Wire serverlessPDF into EditorPage (6df14fc), D-07 — Commit atomicity, useExport(), UseExportResult, buildPdfFileName(), downloadPdfFromHtml() (+14 more)
+Cohesion: 0.16
+Nodes (24): STRIDE Threat Register, Trust Boundaries, Task 2: Wire serverlessPDF into EditorPage (6df14fc), D-07 — Commit atomicity, useExport(), UseExportResult, buildPdfFileName(), downloadPdfFromHtml() (+16 more)
 
-### Community 21 - "display-modes.ts"
+### Community 21 - "Experience"
 Cohesion: 0.19
-Nodes (24): Function Design, Naming Patterns, Function Design, Naming Patterns, useAutoZoom(), getActionBullets(), getIntro(), getMode() (+16 more)
+Nodes (23): Function Design, Naming Patterns, Function Design, Naming Patterns, useAutoZoom(), getActionBullets(), getIntro(), getMode() (+15 more)
 
 ### Community 22 - "Architecture Patterns"
 Cohesion: 0.07
 Nodes (28): Anti-Pattern 1: Separate ATS State Object, Anti-Pattern 2: ATS-specific Template Components, Anti-Pattern 3: Real-time AI Scoring, Anti-Pattern 4: New Scoring Module, Anti-Pattern 5: Putting ATS Rules Inside scoring.ts, Anti-Patterns to Avoid, Architecture Patterns, Component Boundaries (+20 more)
 
-### Community 23 - "Pattern Overview"
-Cohesion: 0.15
-Nodes (16): Pattern Overview, guardAICalls(), LETTER, GuestSeed, guardAICalls(), answerAIActions(), expectNoAICalls(), MOCK_REQUIREMENT_LABELS (+8 more)
+### Community 23 - "hermetic.ts"
+Cohesion: 0.16
+Nodes (15): guardAICalls(), LETTER, GuestSeed, guardAICalls(), answerAIActions(), expectNoAICalls(), MOCK_REQUIREMENT_LABELS, REQUIREMENTS_CACHE_KEY (+7 more)
 
 ### Community 24 - "Phase 7: Skills Categorization - Research"
-Cohesion: 0.07
-Nodes (27): Alternatives Considered, Anti-Patterns to Avoid, Architecture Patterns, Claude's Discretion, Code Examples, Core, Deferred Ideas (OUT OF SCOPE), Don't Hand-Roll (+19 more)
+Cohesion: 0.09
+Nodes (21): Alternatives Considered, Claude's Discretion, Code Examples, Core, Deferred Ideas (OUT OF SCOPE), Don't Hand-Roll, LinkedIn Parser Integration, Locked Decisions (+13 more)
 
-### Community 25 - "react"
-Cohesion: 0.17
-Nodes (17): @clerk/clerk-react, react, react-router-dom, App(), AuthPage, DashboardPage, EditorPage, HomePage (+9 more)
+### Community 25 - "lucide-react"
+Cohesion: 0.12
+Nodes (26): @clerk/clerk-react, lucide-react, react-router-dom, App(), AuthPage, DashboardPage, EditorPage, HomePage (+18 more)
 
 ### Community 26 - "dismissed-requirements.ts"
-Cohesion: 0.16
-Nodes (21): TailorResult, ATSAnalysis, useATSAnalysis(), dismissedOf(), notRequirementIdsOf(), notRequirementsOf(), requirementsOfOffer(), storedRequirements() (+13 more)
+Cohesion: 0.19
+Nodes (18): useATSAnalysis(), dismissedIdsOf(), dismissedOf(), notRequirementIdsOf(), notRequirementsOf(), requirementsOfOffer(), storedRequirements(), ACME (+10 more)
 
 ### Community 27 - "template-e.tsx"
 Cohesion: 0.16
-Nodes (21): Existing codebase — files being refactored, getShortSectionTitle(), EducationBlock(), ExperienceBlock(), getSectionHeader(), HeaderBlock(), LanguagesBlock(), SkillCategoryBlock() (+13 more)
+Nodes (21): getShortSectionTitle(), portfolioIn(), EducationBlock(), ExperienceBlock(), getSectionHeader(), HeaderBlock(), LanguagesBlock(), SkillCategoryBlock() (+13 more)
 
-### Community 28 - "Button.tsx"
-Cohesion: 0.12
-Nodes (15): Props, Size, sizeStyles, Variant, variantStyles, ErrorBoundary, Props, State (+7 more)
+### Community 28 - "ui/index.ts"
+Cohesion: 0.09
+Nodes (19): convex, ErrorBoundary, Props, State, getScoreColor(), ScoreGauge(), ScoreGaugeProps, GAP_TITLE (+11 more)
 
 ### Community 29 - "normalizers.ts"
-Cohesion: 0.18
-Nodes (22): isNotARequirement(), normalizeCVData(), normalizeDescription(), normalizeDisplayMode(), normalizeExperience(), normalizeJobRequirements(), normalizeLanguages(), normalizeProficiency() (+14 more)
+Cohesion: 0.15
+Nodes (28): Pattern Overview, companyNamed(), isNotARequirement(), normalizeCVData(), normalizeDescription(), normalizeDisplayMode(), normalizeExperience(), normalizeJobRequirements() (+20 more)
 
 ### Community 30 - "KNOWLEDGE — Calibre CV Builder"
-Cohesion: 0.08
-Nodes (24): Faire évoluer le système sans multiplier les couches, Fonctionnement réellement branché, Interface après génération : constats mesurés, K001 — LinkedIn PDF font sizes are stable (2025 format), K002 — LinkedIn URLs can span 2+ lines, K003 — react-dropzone file inputs are hidden, K004 — Claude on large CVs: streaming is mandatory, K005 — AI actions: a signed-in account OR a valid access code (2026-09-15) (+16 more)
+Cohesion: 0.12
+Nodes (15): K001 — LinkedIn PDF font sizes are stable (2025 format), K002 — LinkedIn URLs can span 2+ lines, K004 — Claude on large CVs: streaming is mandatory, K006 — No server-side ATS analysis, K008 — Cover letter prompt must forbid markdown and section title mirroring, K009 — Cover letter tailored CV detection, K010 — SDK internal retries were the hidden slowness; withRetry owns all retry logic (2026-07-21), K012 — Language mixing had 4 root causes; fixed 2026-07-21 (+7 more)
 
 ### Community 31 - "PaginatedCV.tsx"
-Cohesion: 0.17
-Nodes (18): CVPage(), Props, PaginatedCV, Props, SectionTitle(), InPlaceEditingResult, Options, getContinuationMarker() (+10 more)
+Cohesion: 0.31
+Nodes (11): CVPage(), EditorPreview, Props, PaginatedCV, Props, SectionTitle(), getContinuationMarker(), InPlaceEditing (+3 more)
 
 ### Community 32 - "fit-to-pages.ts"
-Cohesion: 0.14
-Nodes (19): useFitToPages(), UseFitToPagesResult, Candidate, condenseOneStep(), expandToMax(), LADDER, lastMentionCheck(), maxCondenseSteps() (+11 more)
+Cohesion: 0.06
+Nodes (49): Anti-Features, Competitive Positioning, Defer:, Differentiators, Feature Dependencies, Feature Landscape: ATS-Optimized CV Builder, Must ship (Phase 1 -- Core ATS Scoring):, MVP Recommendation (+41 more)
 
 ### Community 33 - "schemas.ts"
-Cohesion: 0.11
-Nodes (18): CoverLetterSchema, CVDataSchema, EducationSchema, ExperienceDisplayModeSchema, ExperienceSchema, GenerationSchema, JobRequirementSchema, JobRequirementsSchema (+10 more)
+Cohesion: 0.10
+Nodes (19): CoverLetterSchema, CVDataSchema, EducationSchema, ExperienceDisplayModeSchema, ExperienceSchema, GenerationSchema, JobRequirementSchema, JobRequirementsSchema (+11 more)
 
-### Community 34 - "EditorPage.tsx"
-Cohesion: 0.19
-Nodes (21): mentions(), EditorPreview, useAutoSaveDraft(), useInPlaceEditing(), dismissedIdsOf(), withoutDismissed(), suggestedPageLimit(), writtenBy() (+13 more)
+### Community 34 - "anonymize.ts"
+Cohesion: 0.50
+Nodes (3): ANONYMOUS_NAME, maskHeaderBlocks(), maskPersonalInfo()
 
 ### Community 35 - "dependencies"
-Cohesion: 0.08
-Nodes (24): pdfItems(), dependencies, @anthropic-ai/sdk@^0.88.0, @clerk/clerk-react@^5.61.4, clsx@^2.1.1, convex@^1.34.1, docx@^9.6.1, file-saver@^2.0.5 (+16 more)
+Cohesion: 0.07
+Nodes (28): pdfItems(), dependencies, @clerk/clerk-react@^5.61.4, clsx@^2.1.1, convex@^1.34.1, docx@^9.6.1, file-saver@^2.0.5, lucide-react@^1.7.0 (+20 more)
 
 ### Community 36 - "package.json"
-Cohesion: 0.11
-Nodes (23): devDependencies, autoprefixer@^10.4.27, @playwright/test@^1.59.1, tailwindcss@^4.2.2, tsx@^4.21.0, @types/node@^25.5.2, @types/react@^19.2.18, @types/react-dom@^19.2.4 (+15 more)
+Cohesion: 0.10
+Nodes (25): devDependencies, autoprefixer@^10.4.27, @playwright/test@^1.59.1, tailwindcss@^4.2.2, tsx@^4.21.0, @types/node@^25.5.2, @types/react@^19.2.18, @types/react-dom@^19.2.4 (+17 more)
 
 ### Community 37 - "export-docx.ts"
-Cohesion: 0.15
-Nodes (18): CEFR_LEVELS, DateLanguage, formatDateShort(), getCurrentLabel(), LANGUAGE_NAMES, localizeLanguageName(), MONTH_TO_INDEX, MONTHS_SHORT_EN (+10 more)
+Cohesion: 0.24
+Nodes (9): formatDateShort(), getCurrentLabel(), localizeLanguageName(), getEducationLines(), buildCvDocument(), exportToDocx(), sectionHeading(), mockCV (+1 more)
 
 ### Community 38 - "linkedin-parser.ts"
-Cohesion: 0.18
-Nodes (22): Summary, parseLanguages(), parsePersonalInfo(), parseSkills(), PersonalInfo, PROFICIENCY, readContacts(), readHeadline() (+14 more)
+Cohesion: 0.17
+Nodes (22): parseLanguages(), parsePersonalInfo(), parseSkills(), PersonalInfo, PROFICIENCY, readContacts(), readHeadline(), sidebarBlock() (+14 more)
 
 ### Community 39 - "fragments.ts"
 Cohesion: 0.21
 Nodes (16): buildAdaptPrompt(), ACTION_VERBS_EN, ACTION_VERBS_FR, INTRO_PRESERVATION_EN, INTRO_PRESERVATION_FR, KPI_RULES(), KPI_RULES_EN, KPI_RULES_FR (+8 more)
 
-### Community 40 - "storage.ts"
-Cohesion: 0.21
-Nodes (14): AuthPage(), DashboardImportsDeps, loadPdfTools(), useDashboardImports(), currentAccessCode(), storeAccessCode(), loadModule(), useAccessCode() (+6 more)
+### Community 40 - "DashboardPage"
+Cohesion: 0.14
+Nodes (20): DashboardPage(), currentDraft(), currentDraftOffer(), deleteSavedCV(), openApplication(), openAsDraft(), openSavedCV(), saveDraft() (+12 more)
 
 ### Community 41 - "allocate-pages.ts"
 Cohesion: 0.18
-Nodes (16): AllocateOptions, allocateOverflowPages(), allocatePages(), fillPage(), getUsableHeight(), isPageOverfilled(), mmToPx(), ORDER (+8 more)
+Nodes (17): AllocateOptions, allocateOverflowPages(), allocatePages(), fillPage(), getUsableHeight(), isPageOverfilled(), mmToPx(), ORDER (+9 more)
 
 ### Community 42 - "ats-rules.ts"
-Cohesion: 0.17
-Nodes (14): Summary, Reusable Assets, Props, getSectionTitle(), getSkillCategoryTitle(), SECTION_NAMES, SectionKey, SHORT_SECTION_NAMES (+6 more)
+Cohesion: 0.33
+Nodes (7): SECTION_NAMES, SectionKey, SHORT_SECTION_NAMES, SKILL_CATEGORY_NAMES, SKILL_CATEGORY_ORDER, SKILL_DICTIONARY, SkillCategoryKey
 
 ### Community 43 - "Implementation Decisions"
 Cohesion: 0.10
@@ -387,40 +412,40 @@ Cohesion: 0.10
 Nodes (19): Critical Pitfalls, Domain Pitfalls, Minor Pitfalls, Moderate Pitfalls, Phase-Specific Warnings, Pitfall 10: getATSAnalysis and tailorCV Produce Contradictory Recommendations, Pitfall 11: Contact Info in CSS Grid Sidebar Gets Dropped by ATS, Pitfall 12: Photo/Avatar Placeholder Wastes ATS-Visible Space (+11 more)
 
 ### Community 45 - "Calibre : CV Builder avec IA"
-Cohesion: 0.10
-Nodes (19): Administration, Architecture, Calibre : CV Builder avec IA, Développement, Entreprise de l’offre et années d’expérience (2026-11-19), Export, Fiabilité ATS et évolution des règles, Fonctionnalités (+11 more)
+Cohesion: 0.11
+Nodes (18): Administration, Architecture, Calibre : CV Builder avec IA, Développement, Export, Fiabilité ATS et évolution des règles, Fonctionnalités, Import & IA (+10 more)
 
 ### Community 46 - "generate-pdf.ts"
+Cohesion: 0.21
+Nodes (9): ALLOWED_REQUEST_HOSTS, GeneratePDFRequest, hits, isAllowedOrigin(), isRateLimited(), POST(), validatePayload(), wrapHtml() (+1 more)
+
+### Community 47 - "Canonical References"
+Cohesion: 0.18
+Nodes (10): ATS Rules (Phase 1 output), Canonical References, Deferred Ideas, Editor Integration, Import Pipeline, Phase 2: Language Detection - Context, Phase Boundary, Research (+2 more)
+
+### Community 48 - "getSkillCategoryTitle"
 Cohesion: 0.16
-Nodes (11): ALLOWED_REQUEST_HOSTS, GeneratePDFRequest, hits, isAllowedOrigin(), isRateLimited(), POST(), validatePayload(), wrapHtml() (+3 more)
-
-### Community 47 - "Implementation Decisions"
-Cohesion: 0.11
-Nodes (18): ATS Rules (Phase 1 output), Bilingual Handling, Canonical References, Claude's Discretion, Deferred Ideas, Detection Input, Detection Timing, Downstream API (+10 more)
-
-### Community 48 - "categorizeSkills"
-Cohesion: 0.11
-Nodes (18): Deviations from Plan, Known Stubs, Phase 7 Plan 1: Skills Categorization Summary, Task 1: Skill Dictionary, Task 2: Integration Layer, Task 3: Template Updates, Tasks Completed, Verification Results (+10 more)
+Nodes (15): Task 1: Skill Dictionary, Task 2: Integration Layer, Task 3: Template Updates, What Was Built, Common Pitfalls, Phase Requirements, Pitfall 1: Case and Accent Sensitivity, Pitfall 2: Compound Skill Fragmentation (+7 more)
 
 ### Community 49 - "v1 Requirements"
 Cohesion: 0.11
 Nodes (18): Advanced Matching, AI Content Optimization, ATS Panel UI, ATS Scoring, Enhanced AI, Export, Keywords & Matching, Language Detection (+10 more)
 
 ### Community 50 - "useCoverLetter.ts"
-Cohesion: 0.23
-Nodes (15): emptyDraft(), LetterSelection, Notify, useCoverLetter(), asText(), COVER_LETTER_STORAGE_KEY, getLetterLanguage(), guestApplications() (+7 more)
+Cohesion: 0.17
+Nodes (17): CoverLetterWorkspace(), labels, LetterField(), Props, LetterSelection, Notify, asText(), COVER_LETTER_STORAGE_KEY (+9 more)
 
 ### Community 51 - "linkedin-experience.ts"
-Cohesion: 0.19
-Nodes (17): buildExperience(), continuesParagraph(), ExpBuilder, MONTH, parseDate(), parseExperiences(), readBodyLine(), stripBullet() (+9 more)
+Cohesion: 0.21
+Nodes (16): buildExperience(), continuesParagraph(), ExpBuilder, MONTH, parseDate(), parseExperiences(), readBodyLine(), stripBullet() (+8 more)
 
-### Community 52 - "jobDescription.ts"
-Cohesion: 0.12
-Nodes (15): buildJobRequirementsPrompt(), IMPORTANCE_GUIDE, JobDescriptionFromPDFContext, JobDescriptionFromURLContext, JobRequirementsContext, KIND_GUIDE, designValidator, dismissedRequirementValidator (+7 more)
+### Community 52 - "dataModel.d.ts"
+Cohesion: 0.20
+Nodes (8): DataModel, Doc, TableNames, designValidator, dismissedRequirementValidator, educationValidator, languageValidator, personalInfoValidator
 
-### Community 53 - "CVData"
-Cohesion: 0.16
-Nodes (15): Generation, Props, Props, ColorTheme, Props, Props, UseATSAnalysisDeps, UseAutoSaveDraftDeps (+7 more)
+### Community 53 - "JobRequirement"
+Cohesion: 0.14
+Nodes (19): OfferAnalysis, TailorResult, SeedOptions, ATSPanelProps, CHECK_LABELS, SECTION_LABELS, Props, ATSAnalysis (+11 more)
 
 ### Community 54 - "Implementation Decisions"
 Cohesion: 0.11
@@ -431,20 +456,20 @@ Cohesion: 0.11
 Nodes (17): Overview, Phase 10: PDF Validation, Phase 11: AI Layer Refactor — couche par couche, schemas Zod, normalizers unifiés, tests exhaustifs, Phase 12: ATS Workflow UX + A11y + Auto-Distribute Keywords, Phase 1: Refactoring Foundation, Phase 2: Language Detection, Phase 3: Section Standards, Phase 4: ATS Scoring Engine (+9 more)
 
 ### Community 56 - "export-letter.ts"
-Cohesion: 0.23
+Cohesion: 0.24
 Nodes (14): docx, buildLetterDateLine(), ExportLanguage, bodyParagraph(), buildLetterDocument(), buildLetterFilename(), buildLetterHtml(), escapeHtml() (+6 more)
 
 ### Community 57 - "compilerOptions"
 Cohesion: 0.12
 Nodes (16): compilerOptions, allowImportingTsExtensions, allowJs, experimentalDecorators, isolatedModules, jsx, lib, module (+8 more)
 
-### Community 58 - "pdf-text-extract.ts"
-Cohesion: 0.14
-Nodes (13): Architecture, Cross-Cutting Concerns, Data Flow, Entry Points, Error Handling, Key Abstractions, Layers, Pattern Overview (+5 more)
+### Community 58 - "Architecture"
+Cohesion: 0.25
+Nodes (7): Architecture, Cross-Cutting Concerns, Entry Points, Error Handling, Key Abstractions, Layers, Pattern Overview
 
-### Community 59 - "scoring.ts"
-Cohesion: 0.22
-Nodes (12): Props, Deps, computeDuration(), computeRecency(), parseYear(), RELEVANCE_BAND_HIGH, RELEVANCE_BAND_MEDIUM, RelevanceBand (+4 more)
+### Community 59 - "tailor.ts"
+Cohesion: 0.13
+Nodes (25): chatJSONThen(), withSourceContacts(), applyRepair(), EXTRACTION_DEADLINE_MS, guardContext(), invalidOutput(), isSubstantialSummary(), preparedFields() (+17 more)
 
 ### Community 60 - "Implementation Decisions"
 Cohesion: 0.12
@@ -455,8 +480,8 @@ Cohesion: 0.12
 Nodes (15): ATS Mode Rendering Changes, ATS Rules, Canonical References, Claude's Discretion, Deferred Ideas, Editor, Implementation Decisions, Phase 6: Template ATS Mode - Context (+7 more)
 
 ### Community 62 - "template-layouts.ts"
-Cohesion: 0.17
-Nodes (10): PAGE_PADDING_CLASS, knownTemplateId(), migratedDesign(), SINGLE_COLUMN, TEMPLATE_LAYOUTS, TemplateId, TEMPLATES, design (+2 more)
+Cohesion: 0.15
+Nodes (13): PAGE_PADDING_CLASS, applyLoaded(), getTemplateLayout(), knownTemplateId(), migratedDesign(), SINGLE_COLUMN, TEMPLATE_LAYOUTS, TemplateId (+5 more)
 
 ### Community 63 - "Phase 3: Section Standards - Context"
 Cohesion: 0.13
@@ -474,9 +499,9 @@ Nodes (14): 1. Client-Side NLP: `compromise` v14, 2. Language Detection: `franc-
 Cohesion: 0.25
 Nodes (13): checkFile(), GENERIC, isHook(), isKebab(), isPascal(), isStory(), isTest(), listFiles() (+5 more)
 
-### Community 67 - "useCVLoader.ts"
-Cohesion: 0.22
-Nodes (10): CVLoaderResult, CVSource, cvSourceOf(), EditorAccountData, useCVLoader(), ABBREVIATIONS, autoCorrect(), expandAbbreviations() (+2 more)
+### Community 67 - "types/index.ts"
+Cohesion: 0.14
+Nodes (15): Reusable Assets, Props, ABBREVIATIONS, autoCorrect(), expandAbbreviations(), mergeSkillCategories(), SKILL_DISPLAY_MODES, stripAccents() (+7 more)
 
 ### Community 68 - "Plan 11-06 — SUMMARY — CRITICAL FIX LANDED"
 Cohesion: 0.14
@@ -490,9 +515,9 @@ Nodes (13): Claude's Discretion, Deferred Ideas, Established Patterns, Existing 
 Cohesion: 0.14
 Nodes (13): Architecture & UX, Claude's Discretion, Deferred Ideas, Established Patterns, Existing Code Insights, Implementation Decisions, Integration Points, Phase 9: AI Content Optimization - Context (+5 more)
 
-### Community 71 - "useCVPersistence.ts"
-Cohesion: 0.27
-Nodes (11): appendToGuestList(), buildPersistedCV(), cvsRecordOf(), GUEST_CVS_MAX, replacesDraft(), stripPersistenceArtifacts(), SAMPLE_CV, SAMPLE_DESIGN (+3 more)
+### Community 71 - "CVData"
+Cohesion: 0.09
+Nodes (30): Generation, Props, DashboardImportsDeps, useAutoSaveDraft(), UseAutoSaveDraftDeps, UseAutoSaveDraftResult, CVLoaderResult, CVSource (+22 more)
 
 ### Community 72 - "Quick Task 260411-mij — Auto-extract company name from JD"
 Cohesion: 0.14
@@ -511,12 +536,12 @@ Cohesion: 0.15
 Nodes (11): ExtractContext, STRIDE Threat Register, Trust Boundaries, API surface, Commit, File modified, Files created, Metrics (+3 more)
 
 ### Community 76 - "260411-m24-PLAN.md"
-Cohesion: 0.15
-Nodes (11): DataModel, Doc, Id, TableNames, Commit Plan, Must-Haves, Pre-flight Findings, Risks (+3 more)
+Cohesion: 0.22
+Nodes (8): Id, Commit Plan, Must-Haves, Pre-flight Findings, Risks, Rollback, Success Criteria (phase-level), Deviations from Plan
 
 ### Community 77 - "fit-to-pages.spec.ts"
 Cohesion: 0.21
-Nodes (9): setupGuestEditor(), setup(), readModes(), savedModes(), seedPortfolioSession(), setupLongCV(), TRIAGED_CV, requirementsOf() (+1 more)
+Nodes (8): setupGuestEditor(), setup(), readModes(), savedModes(), seedPortfolioSession(), setupLongCV(), TRIAGED_CV, seedGuestSession()
 
 ### Community 78 - "Phase 01 Plan 02: ATS Rules Config + Scoring Fixes Summary"
 Cohesion: 0.15
@@ -530,9 +555,9 @@ Nodes (12): Accomplishments, Auto-fixed Issues, Decisions Made, Deviations from 
 Cohesion: 0.15
 Nodes (12): Categorization Strategy, Claude's Discretion, Deferred Ideas, Display Format, Established Patterns, Existing Code Insights, Implementation Decisions, Integration & Editing (+4 more)
 
-### Community 81 - "Feature Landscape: ATS-Optimized CV Builder"
-Cohesion: 0.15
-Nodes (12): Anti-Features, Competitive Positioning, Defer:, Differentiators, Feature Dependencies, Feature Landscape: ATS-Optimized CV Builder, Must ship (Phase 1 -- Core ATS Scoring):, MVP Recommendation (+4 more)
+### Community 81 - "keyword-analysis.ts"
+Cohesion: 0.13
+Nodes (23): CEFR_LEVELS, DateLanguage, declaresRequestedFluency(), LANGUAGE_NAMES, MONTH_TO_INDEX, MONTHS_SHORT_EN, MONTHS_SHORT_FR, nameKey() (+15 more)
 
 ### Community 82 - "anti-vibe-scan.mjs"
 Cohesion: 0.24
@@ -583,16 +608,16 @@ Cohesion: 0.17
 Nodes (11): Active, Calibre — CV Builder avec IA, Constraints, Context, Core Value, Evolution, Key Decisions, Out of Scope (+3 more)
 
 ### Community 94 - "CoverLetterData"
-Cohesion: 0.18
-Nodes (11): Key Decisions, Key Files, Quick m24: Inline Cover Letter Generation in Editor — Summary, Rollback, Self-Check: PASSED, Task 2 — `CoverLetterDrawer` component (commit `d782b69`), Task 3 — Wire drawer into EditorPage (commit `12a3fc6`), Task Breakdown (+3 more)
+Cohesion: 0.17
+Nodes (12): Deviations, Key Decisions, Key Files, Quick m24: Inline Cover Letter Generation in Editor — Summary, Rollback, Self-Check: PASSED, Task 2 — `CoverLetterDrawer` component (commit `d782b69`), Task 3 — Wire drawer into EditorPage (commit `12a3fc6`) (+4 more)
 
 ### Community 95 - "text.ts"
-Cohesion: 0.21
+Cohesion: 0.15
 Nodes (10): containsWords(), ENDS_WITH_WORD, escapeRegExp(), patternOf(), SEGMENTED, STARTS_WITH_WORD, stemPhrase(), stripSimpleSuffixes() (+2 more)
 
 ### Community 96 - "Plan 11-01 — SUMMARY"
-Cohesion: 0.18
-Nodes (11): CVDataParsed, API surface, Commit, Dependency, Design notes, Deviations, Files created, Plan 11-01 — SUMMARY (+3 more)
+Cohesion: 0.13
+Nodes (13): CVDataParsed, STRIDE Threat Register, Trust Boundaries, API surface, Commit, Dependency, Design notes, Deviations (+5 more)
 
 ### Community 97 - "long-cv.ts"
 Cohesion: 0.22
@@ -619,8 +644,8 @@ Cohesion: 0.18
 Nodes (9): STRIDE Threat Register, Trust Boundaries, Commit, File modified, Files created, Notes, Plan 11-04 — SUMMARY, Test results (+1 more)
 
 ### Community 103 - "Phase 11 — AI Layer Refactor — Verification"
-Cohesion: 0.18
-Nodes (11): API surface check, Commit, Critical fix validated, Deviations, Final file inventory, Follow-ups, Live verification — deferred, Phase 11 — AI Layer Refactor — Verification (+3 more)
+Cohesion: 0.20
+Nodes (10): API surface check, Commit, Critical fix validated, Final file inventory, Follow-ups, Live verification — deferred, Phase 11 — AI Layer Refactor — Verification, Plans executed (+2 more)
 
 ### Community 104 - "Phase 14 — Editor DS Atoms Migration — Verification"
 Cohesion: 0.18
@@ -628,11 +653,11 @@ Nodes (10): Backward compatibility, Button migration (plan 14-03), DS atom expan
 
 ### Community 105 - "Plan — Auto-extract company name from JD (Phase A logo roadmap)"
 Cohesion: 0.18
-Nodes (10): Commit Plan, Must-Haves, Plan — Auto-extract company name from JD (Phase A logo roadmap), Risks, Rollback, Success Criteria, Task 1 — Backend: action + prompt + schema + tests, Task 2 — Frontend: hook wiring + pure helper + drawer placeholder (+2 more)
+Nodes (10): Commit Plan, Must-Haves, Plan — Auto-extract company name from JD (Phase A logo roadmap), Pre-flight Findings, Risks, Rollback, Success Criteria, Task 1 — Backend: action + prompt + schema + tests (+2 more)
 
-### Community 106 - "CoverLetterWorkspace.tsx"
-Cohesion: 0.24
-Nodes (9): CoverLetterWorkspace(), labels, LetterField(), Props, sizePadding, sizeText, Textarea, TextareaSize (+1 more)
+### Community 106 - "portfolio-variants.ts"
+Cohesion: 0.16
+Nodes (20): useOfferTailoring(), reset(), start(), PortfolioSuggestion, Props, scopeEvidenceFor(), applyVariantToPersonalInfo(), getPortfolioVariants() (+12 more)
 
 ### Community 107 - "getBrowser"
 Cohesion: 0.20
@@ -671,8 +696,8 @@ Cohesion: 0.20
 Nodes (9): Claude's Discretion, Deferred Ideas, Existing Code Insights, Implementation Decisions, Integration Points, Phase 10: PDF Validation - Context, Phase Boundary, Reusable Assets (+1 more)
 
 ### Community 116 - "Plan 11-03 — SUMMARY"
-Cohesion: 0.20
-Nodes (8): STRIDE Threat Register, Trust Boundaries, API surface, Commit, File modified, Plan 11-03 — SUMMARY, Test results, What shipped
+Cohesion: 0.33
+Nodes (6): API surface, Commit, File modified, Plan 11-03 — SUMMARY, Test results, What shipped
 
 ### Community 117 - "Phase 11 Plan 01: Serverless PDF Generation Endpoint Summary"
 Cohesion: 0.20
@@ -686,9 +711,9 @@ Nodes (9): Deviations from Plan, Known Stubs, Minor Adjustments, Phase 11 Plan 0
 Cohesion: 0.20
 Nodes (9): D-01 — 4 hooks, 4 plans, 4 commits, D-02 — Handler naming, D-03 — `useCallback` everywhere, D-04 — Pure helpers exported for tests, D-05 — Backward compat with existing children, D-06 — No behavior change, Implementation Decisions, Phase 13: Editor Hooks Extraction — Context (+1 more)
 
-### Community 120 - "text.test.ts"
-Cohesion: 0.25
-Nodes (4): @tailwindcss/vite@^4.2.2, @vitejs/plugin-react@^5.0.4, @tailwindcss/vite, @vitejs/plugin-react
+### Community 120 - "chatText"
+Cohesion: 0.23
+Nodes (17): chatText(), rawChatJSON(), rawChatText(), safeParseJSON(), AI_MODELS, AIProvider, getModel(), getProviders() (+9 more)
 
 ### Community 121 - "Phase 01 Plan 01: Extract Formatting Utilities Summary"
 Cohesion: 0.22
@@ -727,12 +752,12 @@ Cohesion: 0.22
 Nodes (9): API surface, Commit, Design highlights, Files created, Files modified, Metrics, Plan 12-03 — SUMMARY, Test results (+1 more)
 
 ### Community 130 - "Phase 13 — Editor Hooks Extraction — Verification"
-Cohesion: 0.22
-Nodes (8): API surface, Final metrics, Follow-ups (out of scope for Phase 13), Hooks created, Phase 13 — Editor Hooks Extraction — Verification, Plans executed, Test results, What EditorPage.tsx still contains
+Cohesion: 0.17
+Nodes (11): K005 — AI actions: a signed-in account OR a valid access code (2026-09-15), API surface, Final metrics, Follow-ups (out of scope for Phase 13), Hooks created, Phase 13 — Editor Hooks Extraction — Verification, Plans executed, Test results (+3 more)
 
-### Community 131 - "Where New Logic Lives"
-Cohesion: 0.22
-Nodes (9): Extend: `DesignSettings` type (add 1 field), Extend: Each template (add ~10-15 lines each), Extend: `EditorPage.tsx` (add ~30 lines), Extend: `scoring.ts` (add ~80 lines), Extend: `shared.tsx` (add ~30 lines), Extend: `TemplateProps` (NO change needed), New: `ATSPanel.tsx` (~200 lines), New: `atsRules.ts` (~60 lines) (+1 more)
+### Community 131 - "DesignSettings"
+Cohesion: 0.12
+Nodes (17): Extend: `DesignSettings` type (add 1 field), Extend: Each template (add ~10-15 lines each), Extend: `EditorPage.tsx` (add ~30 lines), Extend: `scoring.ts` (add ~80 lines), Extend: `shared.tsx` (add ~30 lines), Extend: `TemplateProps` (NO change needed), New: `ATSPanel.tsx` (~200 lines), New: `atsRules.ts` (~60 lines) (+9 more)
 
 ### Community 132 - "distribute.ts"
 Cohesion: 0.39
@@ -791,8 +816,8 @@ Cohesion: 0.29
 Nodes (6): Files, Hook API, Metrics, Plan 13-01 — SUMMARY, Pure helpers exported + tested, What shipped
 
 ### Community 146 - "buildCoverLetterText"
-Cohesion: 0.48
-Nodes (7): Tasks, Task 1 — `useCoverLetter` hook + helpers tests (commit `74b4c1e`), Pre-flight Findings, UseCoverLetterDeps, buildCoverLetterText(), buildFilename(), slug()
+Cohesion: 0.38
+Nodes (10): Tasks, Task 1 — `useCoverLetter` hook + helpers tests (commit `74b4c1e`), Props, copy(), download(), UseCoverLetterDeps, UseCoverLetterResult, buildCoverLetterText() (+2 more)
 
 ### Community 148 - "Plan 13-02 — SUMMARY"
 Cohesion: 0.33
@@ -819,8 +844,8 @@ Cohesion: 0.40
 Nodes (5): Phase Requirements -> Test Map, Sampling Rate, Test Framework, Validation Architecture, Wave 0 Gaps
 
 ### Community 155 - "Canonical References"
-Cohesion: 0.40
-Nodes (5): Canonical References, Codebase documentation, Existing codebase — callers (for API stability verification), Project specs, Related client-side logic (NOT refactored, but context)
+Cohesion: 0.33
+Nodes (6): Canonical References, Codebase documentation, Existing codebase — callers (for API stability verification), Existing codebase — files being refactored, Project specs, Related client-side logic (NOT refactored, but context)
 
 ### Community 156 - "Canonical References"
 Cohesion: 0.40
@@ -830,27 +855,123 @@ Nodes (5): Callers that must NOT change, Canonical References, Files being creat
 Cohesion: 0.40
 Nodes (4): Files, Metrics, Plan 13-03 — SUMMARY, Shipped
 
-### Community 158 - "graphify-sync.sh"
-Cohesion: 0.83
-Nodes (3): build(), graphify-sync.sh script, stale_files()
+### Community 158 - "cv-versions.ts"
+Cohesion: 0.25
+Nodes (16): Props, experienceVersionOf(), paired(), sameTexts(), adapted, imported, textsOf(), VersionedBlock (+8 more)
+
+### Community 174 - "useCoverLetter"
+Cohesion: 0.20
+Nodes (9): emptyDraft(), useCoverLetter(), change(), exportDocument(), generate(), setDocument(), undo(), updateLetterField() (+1 more)
+
+### Community 175 - "usePaginationFit.ts"
+Cohesion: 0.23
+Nodes (10): Constraints, usePaginationFit(), blocksStable(), carryOver(), LiveMeasurements, readLiveDOM(), reconcileBlocks(), ContentBlock (+2 more)
+
+### Community 176 - "language-detection.ts"
+Cohesion: 0.19
+Nodes (12): offerLanguageOf(), resolveAdaptLanguage(), countTokens(), detectJobDescriptionLanguage(), detectTextLanguage(), EN_OFFER_WORDS, EN_STOP_WORDS, FR_OFFER_WORDS (+4 more)
+
+### Community 177 - "numbers.ts"
+Cohesion: 0.15
+Nodes (15): APPROXIMATE, COMPOUND_VALUES, FIGURE, notNumberWord(), NUMBER_WORDS, numberReadings(), OTHER_ZEROS, plainDigits() (+7 more)
+
+### Community 178 - "PersonalInfoSection.tsx"
+Cohesion: 0.17
+Nodes (14): Faire évoluer le système sans multiplier les couches, Fonctionnement réellement branché, Interface après génération : constats mesurés, K013 : audit ATS, évolutivité et panneau après génération (2026-11-15), Limites du score et de la génération, par priorité, Ordre de réalisation et critères d'acceptation proposés, Veille et sources : historique présent, mise à jour dynamique absente, PersonalInfoSection (+6 more)
+
+### Community 179 - "htmlText.ts"
+Cohesion: 0.19
+Nodes (13): CONTENT, decodeEntities(), htmlToText(), isRawText(), MAX_PAGE_TEXT_CHARS, NAMED_ENTITIES, PAGE_CHROME, RAW_TEXT_END (+5 more)
+
+### Community 180 - "Quick 260411-rcg: Claude Fallback via Native @anthropic-ai/sdk — Summary"
+Cohesion: 0.13
+Nodes (14): Anthropic SDK quirks handled, Changes (single atomic commit `d91fe82`), Commit, `convex/_ai/providers.ts` — refactored, `convex/_ai/__tests__/providers.test.ts` — new (8 tests), Deviations from plan, `.env.example`, `package.json` / `package-lock.json` (+6 more)
+
+### Community 181 - "ats.ts"
+Cohesion: 0.26
+Nodes (8): acceptSource, acquire, cleanExpired, finish, recordSource, sourceReview, sourceStatus, ATS_POLICY
+
+### Community 182 - "useLanguageSwitch"
+Cohesion: 0.29
+Nodes (11): useLanguageSwitch(), applyCachedLanguage(), applyLanguageOverride(), handleConfirmRegenerate(), handleLanguageChange(), handleSwitchLabelsOnly(), persist(), contentSnapshot() (+3 more)
+
+### Community 183 - "Phase 9 Plan 03: EditorPage AI Content Optimization Integration Summary"
+Cohesion: 0.18
+Nodes (10): ATSPanel Updates (200 lines total), BulletDiffView Component (32 lines), Commits, Deviations from Plan, EditorPage Integration (1810 lines total, +82 lines added), Known Stubs, Phase 9 Plan 03: EditorPage AI Content Optimization Integration Summary, Self-Check: PASSED (+2 more)
+
+### Community 184 - "LanguagesSection.tsx"
+Cohesion: 0.22
+Nodes (8): PROFICIENCY_LEVELS, Props, Language, Props, SelectSize, SelectVariant, sizePadding, sizeText
+
+### Community 185 - "atsWatch.ts"
+Cohesion: 0.28
+Nodes (4): checkSources, crons, internal, ATS_SOURCES
+
+### Community 186 - "Input.tsx"
+Cohesion: 0.25
+Nodes (7): Props, Education, InputSize, InputVariant, Props, sizePadding, sizeText
+
+### Community 187 - "in-place-edit.ts"
+Cohesion: 0.36
+Nodes (6): applyEdit(), EditTarget, replaceText(), CV, withExperience(), Props
+
+### Community 188 - "useDashboardImports"
+Cohesion: 0.32
+Nodes (7): K003 — react-dropzone file inputs are hidden, loadPdfTools(), useDashboardImports(), crawlJobUrl(), handleUrlCrawl(), onDrop(), onJobDrop()
+
+### Community 189 - "pdf-text-extract.ts"
+Cohesion: 0.32
+Nodes (6): Data Flow, Error Handling Gaps, Token, extractTextFromPDF(), extractTokens(), parseLinkedInPDF()
+
+### Community 190 - "Implementation Decisions"
+Cohesion: 0.25
+Nodes (8): Bilingual Handling, Claude's Discretion, Detection Input, Detection Timing, Downstream API, Implementation Decisions, Manual Override, Storage
+
+### Community 191 - "Architecture Patterns"
+Cohesion: 0.25
+Nodes (8): Anti-Patterns to Avoid, Architecture Patterns, Pattern 1: Detection Function, Pattern 2: Effective Language Utility, Pattern 3: CVData Type Extension, Pattern 4: Convex Schema Extension, Pattern 5: Language Selector Component, Recommended Project Structure
+
+### Community 192 - "Architecture Patterns"
+Cohesion: 0.29
+Nodes (7): Anti-Patterns to Avoid, Architecture Patterns, Pattern 1: Skill Dictionary Design, Pattern 2: Compound Skill Matching (Longest Match First), Pattern 3: Bilingual Category Names (extends atsRules.ts), Pattern 4: ATS Mode Skills Rendering, Recommended Project Structure
+
+### Community 193 - "completeSkillCoverage"
+Cohesion: 0.38
+Nodes (7): withoutDismissed(), clean(), writes(), statesExperienceYears(), completeSkillCoverage(), fields(), withoutTransferObjectives()
+
+### Community 194 - "Common Pitfalls"
+Cohesion: 0.33
+Nodes (6): Common Pitfalls, Pitfall 1: Too Little Text for Detection, Pitfall 2: franc-min is ESM-Only, Pitfall 3: ISO 639-3 Codes vs App Language Codes, Pitfall 4: Convex Schema Migration, Pitfall 5: Forgetting Guest Mode
+
+### Community 195 - "Phase 7 Plan 1: Skills Categorization Summary"
+Cohesion: 0.33
+Nodes (5): Deviations from Plan, Known Stubs, Phase 7 Plan 1: Skills Categorization Summary, Tasks Completed, Verification Results
+
+### Community 196 - "Code Examples"
+Cohesion: 0.40
+Nodes (5): Code Examples, Integration: DashboardPage Import Flow, Integration: Downstream Consumption (atsRules), Integration: EditorPage Manual Override, Integration: EditorPage Re-Detection
+
+### Community 197 - "Validation Architecture"
+Cohesion: 0.40
+Nodes (5): Phase Requirements -> Test Map, Sampling Rate, Test Framework, Validation Architecture, Wave 0 Gaps
 
 ## Knowledge Gaps
-- **17 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **19 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `CVData` connect `CVData` to `Experience`, `chat.ts`, `job-requirements-cache.ts`, `CLAUDE.md`, `tailor.ts`, `types/index.ts`, `cn`, `ai.ts`, `truthGuard.ts`, `EditorSidebar.tsx`, `keyword-analysis.ts`, `buildCoverLetterText`, `types.ts`, `pdf-validation.ts`, `display-modes.ts`, `DashboardPage.tsx`, `dismissed-requirements.ts`, `template-e.tsx`, `normalizers.ts`, `PaginatedCV.tsx`, `fit-to-pages.ts`, `EditorPage.tsx`, `export-docx.ts`, `linkedin-parser.ts`, `storage.ts`, `ats-rules.ts`, `useCoverLetter.ts`, `pdf-text-extract.ts`, `scoring.ts`, `useCVLoader.ts`, `Plan 11-06 — SUMMARY — CRITICAL FIX LANDED`, `useCVPersistence.ts`, `Implementation Decisions`, `Plan 11-02 — SUMMARY`, `Phase 11: AI Layer Refactor — Context`?**
-  _High betweenness centrality (0.070) - this node is a cross-community bridge._
+- **Why does `CVData` connect `CVData` to `ExperienceCard.tsx`, `userError`, `DesignSettings`, `tailor.test.ts`, `getCVLanguage`, `DashboardPage.tsx`, `truthGuard.ts`, `EditorSidebar.tsx`, `experience-years.ts`, `EditorPage.tsx`, `buildCoverLetterText`, `pdf-validation.ts`, `Experience`, `dismissed-requirements.ts`, `Canonical References`, `template-e.tsx`, `normalizers.ts`, `cv-versions.ts`, `fit-to-pages.ts`, `anonymize.ts`, `export-docx.ts`, `linkedin-parser.ts`, `usePaginationFit.ts`, `language-detection.ts`, `PersonalInfoSection.tsx`, `useCoverLetter.ts`, `JobRequirement`, `LanguagesSection.tsx`, `Input.tsx`, `tailor.ts`, `in-place-edit.ts`, `pdf-text-extract.ts`, `types/index.ts`, `Plan 11-06 — SUMMARY — CRITICAL FIX LANDED`, `keyword-analysis.ts`, `Implementation Decisions`, `Plan 11-02 — SUMMARY`, `portfolio-variants.ts`, `chatText`, `Phase 11: AI Layer Refactor — Context`?**
+  _High betweenness centrality (0.051) - this node is a cross-community bridge._
 - **Are the 9 inferred relationships involving `CVData` (e.g. with `Naming Patterns` and `AI Layer Structure (convex/_ai/)`) actually correct?**
   _`CVData` has 9 INFERRED edges - model-reasoned connections that need verification._
-- **Should `Experience` be split into smaller, more focused modules?**
-  _Cohesion score 0.06547619047619048 - nodes in this community are weakly interconnected._
-- **Why does `getCVLanguage()` connect `types/index.ts` to `fit-to-pages.ts`, `EditorPage.tsx`, `job-requirements-cache.ts`, `Phase 4: ATS Scoring Engine - Research`, `ats-rules.ts`, `Phase 2: Language Detection - Research`, `Implementation Decisions`, `keyword-analysis.ts`, `useCoverLetter.ts`, `types.ts`, `CVData`, `display-modes.ts`, `Pattern Overview`, `dismissed-requirements.ts`?**
-  _High betweenness centrality (0.067) - this node is a cross-community bridge._
+- **Should `ExperienceCard.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.1339031339031339 - nodes in this community are weakly interconnected._
+- **Why does `normalizeCVData()` connect `normalizers.ts` to `chat.ts`, `Plan 11-06 — SUMMARY — CRITICAL FIX LANDED`, `Phase 11 — AI Layer Refactor — Verification`, `Plan 11-07 — SUMMARY`, `Implementation Decisions`, `Plan 11-05 — SUMMARY`, `ai.ts`, `Phase 12: ATS Workflow UX + A11y + Auto-Distribute Keywords — Context`, `chatText`, `tailor.ts`, `Phase 11: AI Layer Refactor — Context`?**
+  _High betweenness centrality (0.046) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `cn()` (e.g. with `Summary` and `02-01-PLAN.md`) actually correct?**
   _`cn()` has 2 INFERRED edges - model-reasoned connections that need verification._
-- **Should `convex` be split into smaller, more focused modules?**
-  _Cohesion score 0.06830601092896176 - nodes in this community are weakly interconnected._
-- **Why does `vitest` connect `vitest` to `Experience`, `convex`, `chat.ts`, `job-requirements-cache.ts`, `distribute.ts`, `CLAUDE.md`, `tailor.ts`, `publicUrl.ts`, `types/index.ts`, `ai.ts`, `truthGuard.ts`, `linkedin-parser.test.ts`, `keyword-analysis.ts`, `DashboardPage.tsx`, `types.ts`, `pdf-validation.ts`, `display-modes.ts`, `dismissed-requirements.ts`, `normalizers.ts`, `PaginatedCV.tsx`, `fit-to-pages.ts`, `schemas.ts`, `package.json`, `export-docx.ts`, `fragments.ts`, `storage.ts`, `allocate-pages.ts`, `ats-rules.ts`, `generate-pdf.ts`, `useCoverLetter.ts`, `jobDescription.ts`, `export-letter.ts`, `scoring.ts`, `template-layouts.ts`, `useCVLoader.ts`, `useCVPersistence.ts`, `text.test.ts`?**
-  _High betweenness centrality (0.050) - this node is a cross-community bridge._
+- **Should `userError` be split into smaller, more focused modules?**
+  _Cohesion score 0.074034902168165 - nodes in this community are weakly interconnected._
+- **Why does `getCVLanguage()` connect `getCVLanguage` to `DesignSettings`, `Phase 4: ATS Scoring Engine - Research`, `Phase 3: Section Standards - Research`, `EditorPage.tsx`, `Experience`, `dismissed-requirements.ts`, `normalizers.ts`, `fit-to-pages.ts`, `anonymize.ts`, `useCoverLetter`, `Canonical References`, `usePaginationFit.ts`, `language-detection.ts`, `useCoverLetter.ts`, `useLanguageSwitch`, `Architecture Patterns`, `completeSkillCoverage`, `keyword-analysis.ts`, `portfolio-variants.ts`?**
+  _High betweenness centrality (0.044) - this node is a cross-community bridge._
