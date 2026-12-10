@@ -1,0 +1,21 @@
+# Propositions de mises à jour, relues avant fusion (même règle que Coeurdar, Arkanes, Parascenium).
+# Les mineures et correctifs arrivent groupés en une seule PR par semaine ; une version majeure
+# arrive seule, pour être vérifiée à part. vigie (dépendance `github:`) n'est pas suivi :
+# sa montée se fait à la main dans package.json.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    groups:
+      npm-mineures:
+        update-types: ["minor", "patch"]
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      actions-mineures:
+        update-types: ["minor", "patch"]
