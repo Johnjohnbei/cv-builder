@@ -24,7 +24,7 @@ function apiDevServer(): Plugin {
         // of the project on a server listening on 0.0.0.0, and a route with no
         // file answered 500 instead of falling through.
         const name = req.url?.split('?')[0].match(/^\/api\/([a-z0-9-]+)\/?$/)?.[1];
-        if (!name || !existsSync(path.resolve(__dirname, 'api', `${name}.ts`))) return next();
+        if (!name || !existsSync(path.resolve(import.meta.dirname, 'api', `${name}.ts`))) return next();
         const route = `/api/${name}`;
 
         try {
@@ -58,6 +58,14 @@ function apiDevServer(): Plugin {
   };
 }
 
+const VENDOR_CHUNKS: Record<string, string[]> = {
+  'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+  'vendor-clerk': ['@clerk/clerk-react'],
+  'vendor-convex': ['convex'],
+  'vendor-pdf': ['pdfjs-dist'],
+  'vendor-ui': ['lucide-react', 'motion', 'clsx', 'tailwind-merge'],
+};
+
 export default defineConfig(({mode}) => {
   const env = loadEnv(mode, '.', '');
   return {
@@ -72,18 +80,17 @@ export default defineConfig(({mode}) => {
     },
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(import.meta.dirname, '.'),
       },
     },
     build: {
       rollupOptions: {
         output: {
-          manualChunks: {
-            'vendor-react': ['react', 'react-dom', 'react-router-dom'],
-            'vendor-clerk': ['@clerk/clerk-react'],
-            'vendor-convex': ['convex', 'convex/react', 'convex/react-clerk'],
-            'vendor-pdf': ['pdfjs-dist'],
-            'vendor-ui': ['lucide-react', 'motion', 'clsx', 'tailwind-merge'],
+          manualChunks(id: string) {
+            const chunk = Object.keys(VENDOR_CHUNKS).find((name) =>
+              VENDOR_CHUNKS[name].some((pkg) => id.includes(`/node_modules/${pkg}/`)),
+            );
+            return chunk;
           },
         },
       },
