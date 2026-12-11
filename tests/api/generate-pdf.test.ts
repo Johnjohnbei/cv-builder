@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { isAllowedOrigin, isRateLimited, validatePayload } from '../../api/generate-pdf';
+import { getServerlessLaunchOptions, isAllowedOrigin, isRateLimited, validatePayload } from '../../api/generate-pdf';
 
 const request = (headers: Record<string, string>) => new Request('https://calibre.app/api/generate-pdf', { headers });
 
@@ -46,5 +46,17 @@ describe('validatePayload', () => {
     for (const body of [null, 'texte', 42, {}, { html: '<p>a</p>' }, { styles: 'p{}' }, { html: '', styles: 'p{}' }, { html: '<p>a</p>', styles: '' }, { html: 1, styles: 'p{}' }]) {
       expect(validatePayload(body).valid, JSON.stringify(body)).toBe(false);
     }
+  });
+});
+
+describe('getServerlessLaunchOptions', () => {
+  // puppeteer 25 made defaultArgs async: the old call passed a Promise as `args` and the browser never launched
+  it('gives launch() a real array of args, with the chromium flags in it', async () => {
+    const puppeteer = (await import('puppeteer-core')).default;
+    const options = await getServerlessLaunchOptions(puppeteer, { args: ['--single-process'], executablePath: async () => '/tmp/chromium' });
+    expect(Array.isArray(options.args)).toBe(true);
+    expect(options.args).toContain('--single-process');
+    expect(options.executablePath).toBe('/tmp/chromium');
+    expect(options.headless).toBe('shell');
   });
 });

@@ -80,21 +80,26 @@ function wrapHtml(html: string, styles: string): string {
 
 // ─── Browser launcher ───
 
+/** Serverless launch options. Puppeteer 25+ made `defaultArgs` async: left un-awaited, `args` became a Promise and Chrome never started. */
+export async function getServerlessLaunchOptions(
+  puppeteer: { defaultArgs(options: { args: string[]; headless: 'shell' }): string[] | Promise<string[]> },
+  chromium: { args: string[]; executablePath(): Promise<string> },
+) {
+  return {
+    args: await puppeteer.defaultArgs({ args: chromium.args, headless: 'shell' }),
+    defaultViewport: { width: 794, height: 1123 },
+    executablePath: await chromium.executablePath(),
+    headless: 'shell' as const,
+  };
+}
+
 async function getBrowser() {
   if (process.env.VERCEL) {
     const chromium = (await import('@sparticuz/chromium')).default;
     const puppeteer = (await import('puppeteer-core')).default;
-    // Launch as the installed @sparticuz/chromium (143) documents it: the
-    // package exports no `headless`, so the `chromium.headless` used here since
-    // the endpoint was created was always undefined (TS2339 in the Vercel build,
-    // unseen locally until `npm run lint` type-checked api/). Chromium still
-    // started, as a headless shell, through the flag in `chromium.args`.
-    return puppeteer.launch({
-      args: puppeteer.defaultArgs({ args: chromium.args, headless: 'shell' }),
-      defaultViewport: { width: 794, height: 1123 },
-      executablePath: await chromium.executablePath(),
-      headless: 'shell',
-    });
+    // @sparticuz/chromium (143) exports no `headless`: the shell mode is
+    // requested explicitly, through the flag in `chromium.args`.
+    return puppeteer.launch(await getServerlessLaunchOptions(puppeteer, chromium));
   } else {
     const puppeteer = (await import('puppeteer')).default;
     const options = { headless: true as const, defaultViewport: { width: 794, height: 1123 } };
