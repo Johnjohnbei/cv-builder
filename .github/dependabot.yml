@@ -1,14 +1,13 @@
-# Propositions de mises à jour, relues avant fusion (même règle que Coeurdar, Arkanes, Parascenium).
-# Les mineures et correctifs arrivent groupés en une seule PR par semaine ; une version majeure
-# arrive seule, pour être vérifiée à part. vigie (dépendance `github:`) n'est pas suivi :
-# sa montée se fait à la main dans package.json.
+# Aucune PR : John est seul admin et les montées de version se font directement sur master
+# (décision du 2026-12-11). `open-pull-requests-limit: 0` coupe les PR de version ; les alertes
+# de sécurité restent actives côté GitHub. vigie (dépendance `github:`) se monte à la main.
 version: 2
 updates:
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
     ignore:
       - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
@@ -19,6 +18,7 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    open-pull-requests-limit: 0
     groups:
       actions-mineures:
         update-types: ["minor", "patch"]
