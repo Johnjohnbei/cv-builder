@@ -4,6 +4,7 @@ import {
   ExperienceSchema,
   JobRequirementSchema,
   CoverLetterSchema,
+  GenerationSchema,
 } from "../schemas";
 import cvClean from "./fixtures/cv-clean.json";
 import cvDirty from "./fixtures/cv-dirty.json";
@@ -95,5 +96,20 @@ describe("Ancillary schemas", () => {
     expect(() =>
       CoverLetterSchema.parse({ subject: "s", greeting: "g", body: "too short", closing: "c" }),
     ).toThrow();
+  });
+});
+
+describe("GenerationSchema", () => {
+  // Zod 4 no longer lets a z.unknown() key go missing (Zod 3 did, and
+  // normalizeCVData(undefined) then built an empty CV): a reply with no `cv`
+  // is an invalid output, retried, not an empty résumé.
+  it("rejects a reply that has no cv", () => {
+    expect(GenerationSchema.safeParse({ evidence: [] }).success).toBe(false);
+  });
+
+  it("accepts a cv with or without evidence, and keeps the evidence as a list", () => {
+    expect(GenerationSchema.parse({ cv: {} }).evidence).toEqual([]);
+    expect(GenerationSchema.parse({ cv: {}, evidence: null }).evidence).toEqual([]);
+    expect(GenerationSchema.parse({ cv: {}, evidence: [{ a: 1 }] }).evidence).toHaveLength(1);
   });
 });
