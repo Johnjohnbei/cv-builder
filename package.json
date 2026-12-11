@@ -22,7 +22,7 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^0.91.1",
     "@clerk/clerk-react": "^5.61.12",
-    "@sparticuz/chromium": "^143.0.4",
+    "@sparticuz/chromium": "^158.0.1",
     "@tailwindcss/vite": "^4.3.5",
     "clsx": "^2.1.1",
     "convex": "^1.51.2",
