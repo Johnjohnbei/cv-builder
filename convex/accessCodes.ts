@@ -4,6 +4,13 @@ import type { Doc } from "./_generated/dataModel";
 import { userError } from "./_shared/errors";
 
 const ADMIN_EMAIL = "joaudran@gmail.com";
+// Global cap on new access requests per hour: requestAccess is open to anonymous visitors.
+const MAX_REQUESTS_PER_HOUR = 30;
+
+/** The admin is recognised by e-mail, so the address must be verified by Clerk. */
+function isAdmin(identity: { email?: string; emailVerified?: boolean } | null): boolean {
+  return identity?.email === ADMIN_EMAIL && identity.emailVerified === true;
+}
 
 function findCode(db: QueryCtx["db"], code: string) {
   return db
@@ -64,7 +71,7 @@ export const generate = mutation({
   },
   handler: async (ctx, args) => {
     const identity = await ctx.auth.getUserIdentity();
-    if (!identity || identity.email !== ADMIN_EMAIL) {
+    if (!isAdmin(identity)) {
       throw userError("Accès administrateur requis.", "ADMIN_REQUIRED");
     }
     const code = args.code?.trim() || randomCode();
@@ -87,7 +94,7 @@ export const generate = mutation({
 export const list = query({
   handler: async (ctx) => {
     const identity = await ctx.auth.getUserIdentity();
-    if (!identity || identity.email !== ADMIN_EMAIL) return [];
+    if (!isAdmin(identity)) return [];
     return await ctx.db.query("accessCodes").take(100);
   },
 });
@@ -111,6 +118,15 @@ export const requestAccess = mutation({
       .first();
     if (existing) return { success: true };
 
+    const since = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+    const recent = await ctx.db
+      .query("accessRequests")
+      .withIndex("by_createdAt", (q) => q.gt("createdAt", since))
+      .take(MAX_REQUESTS_PER_HOUR);
+    if (recent.length >= MAX_REQUESTS_PER_HOUR) {
+      throw userError("Trop de demandes pour le moment, réessayez plus tard.", "RATE_LIMITED");
+    }
+
     await ctx.db.insert("accessRequests", {
       email,
       message: args.message?.trim().slice(0, 500),
@@ -124,7 +140,7 @@ export const requestAccess = mutation({
 export const listRequests = query({
   handler: async (ctx) => {
     const identity = await ctx.auth.getUserIdentity();
-    if (!identity || identity.email !== ADMIN_EMAIL) return [];
+    if (!isAdmin(identity)) return [];
     return await ctx.db.query("accessRequests").order("desc").take(100);
   },
 });
