@@ -87,10 +87,9 @@ export default defineConfig(({mode}) => {
       rollupOptions: {
         output: {
           manualChunks(id: string) {
-            const chunk = Object.keys(VENDOR_CHUNKS).find((name) =>
+            return Object.keys(VENDOR_CHUNKS).find((name) =>
               VENDOR_CHUNKS[name].some((pkg) => id.includes(`/node_modules/${pkg}/`)),
             );
-            return chunk;
           },
         },
       },
