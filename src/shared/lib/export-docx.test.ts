@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { Packer } from 'docx';
-// ponytail: jszip is a transitive dep of docx (test-only use), avoids adding a dependency
+// jszip: devDependency explicite (docx 9.16 ne l expose plus en transitif)
 import JSZip from 'jszip';
 import type { CVData } from '../types';
 import { buildCvDocument } from './export-docx';
