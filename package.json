@@ -52,7 +52,7 @@
     "tsx": "^4.23.15",
     "typescript": "~5.8.2",
     "vigie": "github:Johnjohnbei/vigie#285a7864c6b5f524c12b80975e3fa7d6b4a2c3bc",
-    "vite": "^6.4.6",
+    "vite": "^8.4.2",
     "vitest": "^4.1.12"
   }
 }
