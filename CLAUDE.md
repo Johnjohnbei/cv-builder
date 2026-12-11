@@ -51,7 +51,7 @@ Application web de création et d'optimisation de CV propulsée par l'IA (Claude
 - `convex/react` 1.34.1 - Convex client SDK (auto-subscriptions)
 - `convex/react-clerk` 1.34.1 - Convex + Clerk integration layer
 - `@anthropic-ai/sdk` - Claude, unique provider IA (Messages API, streaming)
-- `pdfjs-dist` 5.6.205 - Client-side PDF text extraction
+- `pdfjs-dist` 6.5.438 - Client-side PDF text extraction (the document is freed through its loading task, `withPDF`)
 - `docx` 9.6.1 - Word document (.docx) generation for exports
 - `file-saver` 2.0.5 - Browser file download API wrapper
 - `lucide-react` 1.7.0 - Icon library (Linkedin, delete icons, etc.)

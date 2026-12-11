@@ -13,29 +13,33 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
   import.meta.url
 ).toString();
 
+type PDFDocument = Awaited<ReturnType<typeof pdfjsLib.getDocument>['promise']>;
+
+/** Opens a PDF, runs `read` on it, then frees the worker-side document (pdf.js 6 frees it through the loading task). */
+async function withPDF<T>(data: Uint8Array, read: (pdf: PDFDocument) => Promise<T>): Promise<T> {
+  const task = pdfjsLib.getDocument({ data });
+  try {
+    return await read(await task.promise);
+  } finally {
+    // Without it every import kept its PDF in memory
+    await task.destroy();
+  }
+}
+
 /**
  * Extract text content from a PDF file.
  * @param file - PDF File object from file input / drag-and-drop
  * @returns Full text content of the PDF, pages separated by newlines
  */
 export async function extractTextFromPDF(file: File): Promise<string> {
-  const arrayBuffer = await file.arrayBuffer();
-  const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-
-  const pages: string[] = [];
-  try {
+  const pages = await withPDF(new Uint8Array(await file.arrayBuffer()), async (pdf) => {
+    const out: string[] = [];
     for (let i = 1; i <= pdf.numPages; i++) {
-      const page = await pdf.getPage(i);
-      const content = await page.getTextContent();
-      const strings = content.items
-        .filter((item) => 'str' in item)
-        .map((item) => (item as { str: string }).str);
-      pages.push(strings.join(' '));
+      const content = await (await pdf.getPage(i)).getTextContent();
+      out.push(content.items.flatMap((item) => ('str' in item ? [item.str] : [])).join(' '));
     }
-  } finally {
-    // Frees the worker-side document: without it every import kept its PDF in memory
-    await pdf.destroy();
-  }
+    return out;
+  });
 
   const fullText = pages.join('\n\n');
 
@@ -51,24 +55,20 @@ export async function extractTextFromPDF(file: File): Promise<string> {
 
 /** Raw PDF words in paint order, shared by imports and the final export check. */
 export async function extractPDFItems(file: Blob): Promise<string[]> {
-  const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
-  const items: string[] = [];
-  try {
+  return withPDF(new Uint8Array(await file.arrayBuffer()), async (pdf) => {
+    const items: string[] = [];
     for (let n = 1; n <= pdf.numPages; n++) {
       const content = await (await pdf.getPage(n)).getTextContent();
       items.push(...content.items.flatMap(item => 'str' in item ? [item.str] : []));
     }
     return items;
-  } finally {
-    await pdf.destroy();
-  }
+  });
 }
 
 /** The text items of every page, with the font size and position the LinkedIn parser reads */
 async function extractTokens(file: File): Promise<Token[]> {
-  const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
-  const tokens: Token[] = [];
-  try {
+  return withPDF(new Uint8Array(await file.arrayBuffer()), async (pdf) => {
+    const tokens: Token[] = [];
     for (let p = 1; p <= pdf.numPages; p++) {
       const content = await (await pdf.getPage(p)).getTextContent();
       for (const item of content.items) {
@@ -82,10 +82,8 @@ async function extractTokens(file: File): Promise<Token[]> {
         });
       }
     }
-  } finally {
-    await pdf.destroy();
-  }
-  return tokens;
+    return tokens;
+  });
 }
 
 /**
