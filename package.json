@@ -49,7 +49,7 @@
     "puppeteer": "^26.1.0",
     "tailwindcss": "^4.2.2",
     "tsx": "^4.21.0",
-    "typescript": "~5.8.2",
+    "typescript": "~7.0.2",
     "vigie": "github:Johnjohnbei/vigie#285a7864c6b5f524c12b80975e3fa7d6b4a2c3bc",
     "vite": "^6.4.6",
     "vitest": "^4.1.12"
