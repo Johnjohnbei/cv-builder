@@ -1,7 +1,7 @@
 export default {
   providers: [
     {
-      domain: "https://improved-mayfly-32.clerk.accounts.dev",
+      domain: "https://clerk.calibre.coeurdar.com",
       applicationID: "convex",
     },
   ],
